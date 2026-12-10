@@ -1,0 +1,197 @@
+{#
+  weitzelnet-ui — _components.html (Struktur-Vertrag v1)
+  Usage: {% from "_components.html" import nav_item, status_badge, section_header, metric_card, gradient_card, stat_card, card, input, btn, select, alert %}
+  Signaturen sind v1-stabil. Klassen: wn-* (siehe components.css).
+#}
+
+{#
+  _attrs (intern): zusätzliche Attribute für btn(), input(), select().
+  Dict: {"onclick": "go()", "data-x": 1, "disabled": true}. Werte werden escaped,
+  true = Attribut ohne Wert, false/none = weglassen.
+  String: wird unverändert eingesetzt (nur für feste Attribute aus dem Template,
+  niemals mit Nutzereingaben). Ohne Wert kommt kein Zeichen heraus.
+#}
+{%- macro _attrs(attrs) -%}
+{%- if attrs is mapping -%}
+{%- for k, v in attrs.items() -%}
+{%- if v is sameas true %} {{ k|e }}{% elif v is not none and v is not sameas false %} {{ k|e }}="{{ v|e }}"{% endif -%}
+{%- endfor -%}
+{%- elif attrs %} {{ attrs|safe }}{% endif -%}
+{%- endmacro %}
+
+{%- macro nav_item(href, icon, label, active=false) %}
+<a href="{{ href }}"
+   onclick="closeSidebar()"
+   class="wn-nav-item nav-item{% if active %} is-active{% endif %}"
+   {% if active %}aria-current="page"{% endif %}>
+  <i data-lucide="{{ icon }}" class="wn-icon-sm"></i>
+  <span class="nav-label">{{ label }}</span>
+</a>
+{%- endmacro %}
+
+{# Status → Variante. Unbekannte Status nutzen optional den Parameter color (Legacy: CSS-Klassenstring). #}
+{%- macro status_badge(status, color=None) %}
+{% set display_status = 'no data' if status == 'unknown' else status %}
+{% set variants = {
+  'success': 'wn-badge-success',
+  'error': 'wn-badge-error',
+  'warning': 'wn-badge-warning',
+  'running': 'wn-badge-info'
+} %}
+{% set variant = variants.get(display_status, '') %}
+<span class="wn-badge {{ variant if variant else (color or '') }}">{{ display_status }}</span>
+{%- endmacro %}
+
+{%- macro section_header(title, icon=None) %}
+<div class="wn-section-header">
+  {% if icon %}<i data-lucide="{{ icon }}" class="wn-icon-sm wn-icon-accent"></i>{% endif %}
+  <h2 class="wn-section-title">{{ title }}</h2>
+</div>
+{%- endmacro %}
+
+{%- macro metric_card(label, value, status=None, icon=None) %}
+<div class="wn-metric">
+  <div class="wn-metric-group">
+    {% if icon %}<i data-lucide="{{ icon }}" class="wn-icon-xs wn-icon-muted"></i>{% endif %}
+    <span class="wn-metric-label">{{ label }}</span>
+  </div>
+  <div class="wn-metric-group">
+    <span class="wn-metric-value">{{ value }}</span>
+    {% if status %}{{ status_badge(status) }}{% endif %}
+  </div>
+</div>
+{%- endmacro %}
+
+{# gradient: optionaler Zusatz-Klassenstring (Legacy). Die Hero-Karte hat v1 keinen Verlauf mehr. #}
+{%- macro gradient_card(title, description=None, icon=None, gradient="", href=None) %}
+<div class="wn-card wn-card-hero {{ gradient }}">
+  {% if icon %}
+  <div class="wn-card-icon">
+    <i data-lucide="{{ icon }}" class="wn-icon wn-icon-accent"></i>
+  </div>
+  {% endif %}
+  <h3 class="wn-card-title">{{ title }}</h3>
+  {% if description %}
+  <p class="wn-card-text">{{ description }}</p>
+  {% endif %}
+  {% if href %}
+  <a href="{{ href }}" class="wn-link">
+    <span>Mehr erfahren</span>
+    <i data-lucide="arrow-right" class="wn-icon-xs"></i>
+  </a>
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{%- macro stat_card(label, value, change=None, icon=None, gradient="") %}
+<div class="wn-card wn-card-hero {{ gradient }}">
+  <div class="wn-stat-head">
+    <span class="wn-stat-label">{{ label }}</span>
+    {% if icon %}<i data-lucide="{{ icon }}" class="wn-icon-sm wn-icon-muted"></i>{% endif %}
+  </div>
+  <div class="wn-stat-value">{{ value }}</div>
+  {% if change %}
+  <div class="wn-trend">
+    {% if change > 0 %}
+    <i data-lucide="trending-up" class="wn-icon-xs wn-trend-up"></i>
+    <span class="wn-trend-up">+{{ change }}%</span>
+    {% elif change < 0 %}
+    <i data-lucide="trending-down" class="wn-icon-xs wn-trend-down"></i>
+    <span class="wn-trend-down">{{ change }}%</span>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{%- macro card(class="") %}
+<div class="wn-card {{ class }}">
+  {{ caller() }}
+</div>
+{%- endmacro %}
+
+{#
+  input / btn / select: optional id und attrs (Dict oder String, siehe _attrs).
+  Ohne diese Parameter bleibt das Markup unverändert.
+#}
+{%- macro input(label, name, type="text", placeholder="", required=false, value="", class="", id=None, attrs=None) %}
+<div class="wn-field">
+  <label class="wn-label"{% if id %} for="{{ id|e }}"{% endif %}>{{ label }}</label>
+  <input type="{{ type }}" name="{{ name }}" {% if required %}required{% endif %} {% if value %}value="{{ value }}"{% endif %}
+         placeholder="{{ placeholder }}"
+         class="wn-input {{ class }}"{% if id %} id="{{ id|e }}"{% endif %}{{ _attrs(attrs) }}>
+</div>
+{%- endmacro %}
+
+{#
+  _btn_inner (intern): Inhalt von btn(). Ohne icon/spinner/label_id nur das Label (Markup wie in v1).
+#}
+{%- macro _btn_inner(label, icon, icon_only, spinner, label_id) -%}
+{%- if icon_only -%}<i data-lucide="{{ icon|e }}" class="wn-icon-sm"></i>
+{%- elif icon or spinner or label_id -%}
+{%- if icon %}<i data-lucide="{{ icon|e }}" class="wn-icon-sm"></i>{% endif -%}
+<span class="wn-btn-label"{% if label_id %} id="{{ label_id|e }}"{% endif %}>{{ label }}</span>
+{%- if spinner %}<span class="wn-spinner wn-spinner-sm wn-btn-spinner wn-hidden"{% if spinner is string %} id="{{ spinner|e }}"{% endif %} aria-hidden="true"></span>{% endif -%}
+{%- else -%}{{ label }}
+{%- endif -%}
+{%- endmacro %}
+
+{#
+  btn: ohne href ein <button>, mit href ein <a class="wn-btn …"> (type wird dann ignoriert).
+  icon: Lucide-Name, steht vor dem Label.
+  icon_only: nur das Icon (quadratisch, wn-btn-icon); label wird zu aria-label und title,
+    bleibt also Pflicht. Ohne icon wird icon_only ignoriert.
+  spinner: true hängt <span class="wn-spinner wn-spinner-sm wn-btn-spinner wn-hidden"> an
+    (JS blendet über die Klasse wn-hidden ein/aus). Ein String wird als id des Spinners gesetzt.
+  label_id: id für das Label-Span (nur wenn Icon/Spinner/label_id aktiv sind, dann liegt das Label in <span class="wn-btn-label">).
+#}
+{%- macro btn(label, type="submit", variant="primary", class="", href=None, id=None, attrs=None, icon=None, icon_only=false, spinner=false, label_id=None) %}
+{% set variants = ['primary', 'secondary', 'danger', 'success'] %}
+{% set v = variant if variant in variants else 'primary' %}{% set io = icon_only and icon %}
+{% if href %}
+<a href="{{ href }}" class="wn-btn wn-btn-{{ v }} {{ class }}{% if io %} wn-btn-icon{% endif %}"{% if id %} id="{{ id|e }}"{% endif %}{{ _attrs(attrs) }}{% if io %} aria-label="{{ label|e }}" title="{{ label|e }}"{% endif %}>
+  {{ _btn_inner(label, icon, io, spinner, label_id) }}
+</a>
+{% else %}
+<button type="{{ type }}" class="wn-btn wn-btn-{{ v }} {{ class }}{% if io %} wn-btn-icon{% endif %}"{% if id %} id="{{ id|e }}"{% endif %}{{ _attrs(attrs) }}{% if io %} aria-label="{{ label|e }}" title="{{ label|e }}"{% endif %}>
+  {{ _btn_inner(label, icon, io, spinner, label_id) }}
+</button>
+{% endif %}
+{%- endmacro %}
+
+{#
+  select: options = Liste (Wert = Anzeige), Liste von (Wert, Anzeige)-Paaren oder dict {Wert: Anzeige}.
+  value = vorausgewählter Wert. id optional (verknüpft Label und Select).
+#}
+{%- macro select(label, name, options, value="", required=false, class="", id=None, attrs=None) %}
+{% set items = options.items() if options is mapping else options %}
+<div class="wn-field">
+  <label class="wn-label"{% if id %} for="{{ id }}"{% endif %}>{{ label }}</label>
+  <select name="{{ name }}"{% if id %} id="{{ id }}"{% endif %} {% if required %}required{% endif %}
+          class="wn-select {{ class }}"{{ _attrs(attrs) }}>
+    {% for o in items %}
+    {% set ov = o if o is string else o[0] %}
+    {% set ol = o if o is string else o[1] %}
+    <option value="{{ ov }}"{% if ov|string == value|string %} selected{% endif %}>{{ ol }}</option>
+    {% endfor %}
+  </select>
+</div>
+{%- endmacro %}
+
+{#
+  alert: Inline-Hinweis. variant: info (Standard), success, warning, error.
+  Text als Parameter message oder als {% call alert(variant="error") %}…{% endcall %}.
+  icon optional (Lucide-Name), Standard je Variante.
+#}
+{%- macro alert(message="", variant="info", title=None, icon=None, class="") %}
+{% set variants = ['info', 'success', 'warning', 'error'] %}
+{% set v = variant if variant in variants else 'info' %}
+{% set icons = {'info': 'info', 'success': 'circle-check', 'warning': 'triangle-alert', 'error': 'circle-alert'} %}
+<div class="wn-alert wn-alert-{{ v }} {{ class }}" role="{{ 'alert' if v in ['warning', 'error'] else 'status' }}">
+  <i data-lucide="{{ icon or icons[v] }}" class="wn-icon-sm"></i>
+  <div class="wn-alert-body">
+    {% if title %}<p class="wn-alert-title">{{ title }}</p>{% endif %}
+    {% if caller is defined %}{{ caller() }}{% else %}<p class="wn-alert-text">{{ message }}</p>{% endif %}
+  </div>
+</div>
+{%- endmacro %}
