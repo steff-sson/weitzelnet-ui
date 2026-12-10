@@ -129,12 +129,24 @@ Jinja-Suchpfad um `theme/` ergänzen, dann:
 | `stat_card(label, value, change, icon, gradient)` | Kennzahl mit Trend |
 | `gradient_card(title, description, icon, gradient, href)` | Hero-Karte |
 | `status_badge(status, color)` | Status-Pille. `success`, `error`, `warning`, `running`, sonst neutral |
-| `input(label, name, type, placeholder, required, value, class)` | Eingabefeld |
-| `btn(label, type, variant, class, href)` | Button. `primary` (Standard), `secondary`, `danger`, `success`. Mit `href` entsteht ein `<a class="wn-btn …">`, ohne `href` unverändert ein `<button>` |
-| `select(label, name, options, value, required, class, id)` | Auswahlfeld (`wn-select`). `options`: Liste (Wert = Anzeige), Liste von `(Wert, Anzeige)`-Paaren oder dict `{Wert: Anzeige}`. `value` = vorgewählter Wert. `id` optional, verknüpft Label und Feld |
+| `input(label, name, type, placeholder, required, value, class, id, attrs)` | Eingabefeld. Mit `id` bekommt das Feld eine ID und das Label ein `for` |
+| `btn(label, type, variant, class, href, id, attrs)` | Button. `primary` (Standard), `secondary`, `danger`, `success`. Mit `href` entsteht ein `<a class="wn-btn …">`, ohne `href` unverändert ein `<button>` |
+| `select(label, name, options, value, required, class, id, attrs)` | Auswahlfeld (`wn-select`). `options`: Liste (Wert = Anzeige), Liste von `(Wert, Anzeige)`-Paaren oder dict `{Wert: Anzeige}`. `value` = vorgewählter Wert. `id` optional, verknüpft Label und Feld |
 | `alert(message, variant, title, icon, class)` | Hinweis im Seitenfluss. `variant`: `info` (Standard), `success`, `warning`, `error`. Text per `message` oder als `{% call alert(variant="error") %}…{% endcall %}`. `icon` optional (Lucide-Name) |
 
 Die Macros erzeugen nur `wn-`-Klassen. Eigene Klassen können über den Parameter `class` ergänzt werden.
+
+**`id` und `attrs`** (optional bei `btn`, `input`, `select`): Ohne die Parameter bleibt das Markup byte-identisch.
+
+- `id="find-btn"` setzt die ID (bei `input` zusätzlich `for` am Label).
+- `attrs` ist ein Dict oder ein String mit zusätzlichen Attributen.
+  - Dict: `attrs={"onclick": "findStation()", "data-x": 1, "disabled": true}`. Namen und Werte werden escaped, `true` setzt das Attribut ohne Wert, `false` und `none` lassen es weg.
+  - String: `attrs='data-k="1" aria-label="Los"'` wird unverändert eingesetzt. Nur für feste Attribute im Template, nie mit Nutzereingaben.
+
+```jinja2
+{{ btn("Suchen", type="button", id="find-btn", attrs={"onclick": "findStation()"}) }}
+{{ input("Sendername", "station", id="station-name", attrs={"autocomplete": "off"}) }}
+```
 
 ### Klassen ohne Macro (Ergänzungen, v1-kompatibel)
 
