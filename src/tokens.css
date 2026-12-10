@@ -34,6 +34,27 @@
   --color-info-dot: #3b82f6;
   --color-neutral-dot: #9ca3af;
 
+  /* Schweregrad-Skala (Sicherheit/Priorität): Rot → Orange → Gelb → Blau → Grau.
+     -text auf -bg erreicht mindestens 6,5:1 (WCAG AA ≥ 4,5:1). Ohne Suffix = kräftiger Punkt/Rahmen. */
+  --color-sev-critical: #dc2626;
+  --color-sev-critical-text: #7f1d1d;
+  --color-sev-critical-bg: #fecaca;
+  --color-sev-high: #ea580c;
+  --color-sev-high-text: #7c2d12;
+  --color-sev-high-bg: #fed7aa;
+  --color-sev-medium: #ca8a04;
+  --color-sev-medium-text: #713f12;
+  --color-sev-medium-bg: #fde68a;
+  --color-sev-low: #2563eb;
+  --color-sev-low-text: #1e3a8a;
+  --color-sev-low-bg: #bfdbfe;
+  --color-sev-info: #6b7280;
+  --color-sev-info-text: #1f2937;
+  --color-sev-info-bg: #d1d5db;
+  --color-sev-unknown: #9ca3af;
+  --color-sev-unknown-text: #4b5563;
+  --color-sev-unknown-bg: #eceef1;
+
   /* Overlay (mobile Seitenleiste) */
   --color-overlay: rgb(0 0 0 / 0.2);
 

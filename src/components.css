@@ -330,6 +330,91 @@ a.nav-item.is-active {
 .wn-badge-info { background: color-mix(in srgb, var(--color-info-dot) 20%, transparent); color: var(--color-info-text); }
 .wn-badge-info::before { background: var(--color-info-dot); }
 
+/* Schweregrad-Badges: wn-badge-sev-<stufe> für alle Stufen, Kurzform wn-badge-<stufe> außer info
+   (wn-badge-info ist die blaue "running"-Variante und bleibt unverändert). */
+.wn-badge-sev-critical,
+.wn-tag-sev-critical,
+.wn-badge-critical,
+.wn-tag-critical {
+  --wn-sev: var(--color-sev-critical);
+  --wn-sev-text: var(--color-sev-critical-text);
+  --wn-sev-bg: var(--color-sev-critical-bg);
+}
+.wn-badge-sev-high,
+.wn-tag-sev-high,
+.wn-badge-high,
+.wn-tag-high {
+  --wn-sev: var(--color-sev-high);
+  --wn-sev-text: var(--color-sev-high-text);
+  --wn-sev-bg: var(--color-sev-high-bg);
+}
+.wn-badge-sev-medium,
+.wn-tag-sev-medium,
+.wn-badge-medium,
+.wn-tag-medium {
+  --wn-sev: var(--color-sev-medium);
+  --wn-sev-text: var(--color-sev-medium-text);
+  --wn-sev-bg: var(--color-sev-medium-bg);
+}
+.wn-badge-sev-low,
+.wn-tag-sev-low,
+.wn-badge-low,
+.wn-tag-low {
+  --wn-sev: var(--color-sev-low);
+  --wn-sev-text: var(--color-sev-low-text);
+  --wn-sev-bg: var(--color-sev-low-bg);
+}
+.wn-badge-sev-info,
+.wn-tag-sev-info {
+  --wn-sev: var(--color-sev-info);
+  --wn-sev-text: var(--color-sev-info-text);
+  --wn-sev-bg: var(--color-sev-info-bg);
+}
+.wn-badge-sev-unknown,
+.wn-tag-sev-unknown,
+.wn-badge-unknown,
+.wn-tag-unknown {
+  --wn-sev: var(--color-sev-unknown);
+  --wn-sev-text: var(--color-sev-unknown-text);
+  --wn-sev-bg: var(--color-sev-unknown-bg);
+}
+.wn-badge-sev-critical, .wn-badge-sev-high, .wn-badge-sev-medium, .wn-badge-sev-low, .wn-badge-sev-info, .wn-badge-sev-unknown,
+.wn-badge-critical, .wn-badge-high, .wn-badge-medium, .wn-badge-low, .wn-badge-unknown {
+  background: var(--wn-sev-bg);
+  color: var(--wn-sev-text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wn-sev) 45%, transparent);
+}
+.wn-badge-sev-critical::before, .wn-badge-sev-high::before, .wn-badge-sev-medium::before, .wn-badge-sev-low::before, .wn-badge-sev-info::before, .wn-badge-sev-unknown::before,
+.wn-badge-critical::before, .wn-badge-high::before, .wn-badge-medium::before, .wn-badge-low::before, .wn-badge-unknown::before {
+  background: var(--wn-sev);
+}
+.wn-badge-sev-critical, .wn-badge-critical { font-weight: 600; }
+
+/* ---------- Tag (kleine Zusatzmerkmale: KEV, EPSS, exponiert, KI) ----------
+   Neutral Standard; wn-tag-accent (Orange) oder Farben der Schweregrad-Skala:
+   wn-tag-critical / -high / -medium / -low / -info / -unknown. */
+
+.wn-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.0625rem calc(var(--spacing) * 1.5);
+  border-radius: var(--radius-sm);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--color-text-muted) 20%, var(--color-surface-light));
+  color: var(--color-text);
+}
+.wn-tag-accent { background: color-mix(in srgb, var(--color-orange) 40%, var(--color-surface)); color: var(--color-text); }
+.wn-tag-sev-critical, .wn-tag-sev-high, .wn-tag-sev-medium, .wn-tag-sev-low, .wn-tag-sev-info, .wn-tag-sev-unknown,
+.wn-tag-critical, .wn-tag-high, .wn-tag-medium, .wn-tag-low, .wn-tag-unknown {
+  background: var(--wn-sev-bg);
+  color: var(--wn-sev-text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wn-sev) 45%, transparent);
+}
+
 /* ---------- Buttons ---------- */
 
 .wn-btn {
@@ -363,6 +448,14 @@ a.nav-item.is-active {
 
 .wn-btn-success { background: var(--color-success); color: #fff; }
 .wn-btn-success:hover:not(:disabled) { opacity: 0.9; }
+
+/* Icon-only-Button: quadratisch, Label steht nur als aria-label/title (btn(..., icon_only=true)) */
+.wn-btn-icon {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+}
 
 /* ---------- Input ---------- */
 
@@ -623,6 +716,8 @@ main input[type="password"] {
   main input[type="password"] { min-height: var(--wn-touch-min); }
 
   .wn-select { min-height: var(--wn-touch-min); }
+
+  .wn-btn-icon { width: var(--wn-touch-min); height: var(--wn-touch-min); }
 
   .wn-touch,
   main button.touch-target { min-width: var(--wn-touch-min); min-height: var(--wn-touch-min); }

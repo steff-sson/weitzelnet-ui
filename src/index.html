@@ -45,6 +45,26 @@
         <span class="wn-badge">no data</span>
       </div>
 
+      <div class="wn-section-header"><h2 class="wn-section-title">Schweregrad &amp; Tags</h2></div>
+      <div class="wn-row">
+        <span class="wn-badge wn-badge-critical">critical</span>
+        <span class="wn-badge wn-badge-high">high</span>
+        <span class="wn-badge wn-badge-medium">medium</span>
+        <span class="wn-badge wn-badge-low">low</span>
+        <span class="wn-badge wn-badge-sev-info">info</span>
+        <span class="wn-badge wn-badge-unknown">unknown</span>
+      </div>
+      <div class="wn-row" style="margin-top: calc(var(--spacing) * 3);">
+        <span class="wn-tag wn-tag-critical">KEV</span>
+        <span class="wn-tag wn-tag-high">exponiert</span>
+        <span class="wn-tag wn-tag-low">EPSS 12 %</span>
+        <span class="wn-tag wn-tag-accent">KI</span>
+        <span class="wn-tag">neutral</span>
+        <span class="wn-tag wn-tag-medium">medium</span>
+        <span class="wn-tag wn-tag-sev-info">info</span>
+        <span class="wn-tag wn-tag-unknown">unknown</span>
+      </div>
+
       <div class="wn-section-header"><h2 class="wn-section-title">Buttons</h2></div>
       <div class="wn-row">
         <button type="button" class="wn-btn wn-btn-primary">primary</button>
@@ -53,6 +73,12 @@
         <button type="button" class="wn-btn wn-btn-success">success</button>
         <button type="button" class="wn-btn wn-btn-primary" id="open-dialog">Dialog öffnen</button>
         <a class="wn-btn wn-btn-secondary" href="#alerts">Link als Button (btn(href=…))</a>
+      </div>
+      <div class="wn-row" style="margin-top: calc(var(--spacing) * 3);">
+        <button type="button" class="wn-btn wn-btn-primary"><i data-lucide="refresh-cw" class="wn-icon-sm"></i><span class="wn-btn-label">Jetzt prüfen</span></button>
+        <button type="button" class="wn-btn wn-btn-secondary wn-btn-icon" aria-label="Starten" title="Starten"><i data-lucide="play" class="wn-icon-sm"></i></button>
+        <button type="button" class="wn-btn wn-btn-secondary wn-btn-icon" aria-label="Kopieren" title="Kopieren"><i data-lucide="copy" class="wn-icon-sm"></i></button>
+        <button type="button" class="wn-btn wn-btn-primary" id="demo-spin"><span class="wn-btn-label">Vorschau laden →</span><span class="wn-spinner wn-spinner-sm wn-btn-spinner wn-hidden" aria-hidden="true"></span></button>
       </div>
 
       <div class="wn-section-header"><h2 class="wn-section-title">Card &amp; Kennzahlen</h2></div>
@@ -174,6 +200,7 @@ Zweite Zeile.</pre>
   </dialog>
 
   <script>
+    document.getElementById('demo-spin').addEventListener('click', e => e.currentTarget.querySelector('.wn-btn-spinner').classList.toggle('wn-hidden'));
     document.getElementById('open-dialog').addEventListener('click', () => document.getElementById('demo-dialog').showModal());
     if (window.lucide) lucide.createIcons();
   </script>

@@ -124,18 +124,37 @@
 {%- endmacro %}
 
 {#
-  btn: ohne href ein <button>, mit href ein <a class="wn-btn …"> (type wird dann ignoriert).
+  _btn_inner (intern): Inhalt von btn(). Ohne icon/spinner/label_id nur das Label (Markup wie in v1).
 #}
-{%- macro btn(label, type="submit", variant="primary", class="", href=None, id=None, attrs=None) %}
+{%- macro _btn_inner(label, icon, icon_only, spinner, label_id) -%}
+{%- if icon_only -%}<i data-lucide="{{ icon|e }}" class="wn-icon-sm"></i>
+{%- elif icon or spinner or label_id -%}
+{%- if icon %}<i data-lucide="{{ icon|e }}" class="wn-icon-sm"></i>{% endif -%}
+<span class="wn-btn-label"{% if label_id %} id="{{ label_id|e }}"{% endif %}>{{ label }}</span>
+{%- if spinner %}<span class="wn-spinner wn-spinner-sm wn-btn-spinner wn-hidden"{% if spinner is string %} id="{{ spinner|e }}"{% endif %} aria-hidden="true"></span>{% endif -%}
+{%- else -%}{{ label }}
+{%- endif -%}
+{%- endmacro %}
+
+{#
+  btn: ohne href ein <button>, mit href ein <a class="wn-btn …"> (type wird dann ignoriert).
+  icon: Lucide-Name, steht vor dem Label.
+  icon_only: nur das Icon (quadratisch, wn-btn-icon); label wird zu aria-label und title,
+    bleibt also Pflicht. Ohne icon wird icon_only ignoriert.
+  spinner: true hängt <span class="wn-spinner wn-spinner-sm wn-btn-spinner wn-hidden"> an
+    (JS blendet über die Klasse wn-hidden ein/aus). Ein String wird als id des Spinners gesetzt.
+  label_id: id für das Label-Span (nur wenn Icon/Spinner/label_id aktiv sind, dann liegt das Label in <span class="wn-btn-label">).
+#}
+{%- macro btn(label, type="submit", variant="primary", class="", href=None, id=None, attrs=None, icon=None, icon_only=false, spinner=false, label_id=None) %}
 {% set variants = ['primary', 'secondary', 'danger', 'success'] %}
-{% set v = variant if variant in variants else 'primary' %}
+{% set v = variant if variant in variants else 'primary' %}{% set io = icon_only and icon %}
 {% if href %}
-<a href="{{ href }}" class="wn-btn wn-btn-{{ v }} {{ class }}"{% if id %} id="{{ id|e }}"{% endif %}{{ _attrs(attrs) }}>
-  {{ label }}
+<a href="{{ href }}" class="wn-btn wn-btn-{{ v }} {{ class }}{% if io %} wn-btn-icon{% endif %}"{% if id %} id="{{ id|e }}"{% endif %}{{ _attrs(attrs) }}{% if io %} aria-label="{{ label|e }}" title="{{ label|e }}"{% endif %}>
+  {{ _btn_inner(label, icon, io, spinner, label_id) }}
 </a>
 {% else %}
-<button type="{{ type }}" class="wn-btn wn-btn-{{ v }} {{ class }}"{% if id %} id="{{ id|e }}"{% endif %}{{ _attrs(attrs) }}>
-  {{ label }}
+<button type="{{ type }}" class="wn-btn wn-btn-{{ v }} {{ class }}{% if io %} wn-btn-icon{% endif %}"{% if id %} id="{{ id|e }}"{% endif %}{{ _attrs(attrs) }}{% if io %} aria-label="{{ label|e }}" title="{{ label|e }}"{% endif %}>
+  {{ _btn_inner(label, icon, io, spinner, label_id) }}
 </button>
 {% endif %}
 {%- endmacro %}
