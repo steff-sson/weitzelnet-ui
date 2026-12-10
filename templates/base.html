@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Automation{% endblock %}</title>
   <link rel="stylesheet" href="/static/css/output.css">
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  {% block icons_script %}<script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>{% endblock %}
   <style>
     .sidebar { width: 200px; }
     .sidebar-overlay { display: none; }
