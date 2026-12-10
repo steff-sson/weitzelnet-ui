@@ -1,4 +1,4 @@
-# weitzelnet-ui (Repo: automation-themes)
+# weitzelnet-ui
 
 Zentrales Laufzeit-CSS und Jinja2-Struktur (v1) für die Automation-Apps.
 Apps laden das CSS zur Laufzeit von `https://ui.weitzelnet.com/v1/` (Alias `ui.weitzel.app`).
@@ -13,7 +13,7 @@ Apps laden das CSS zur Laufzeit von `https://ui.weitzelnet.com/v1/` (Alias `ui.w
 ## Projekt-Struktur
 
 ```
-automation-themes/
+weitzelnet-ui/
 ├── src/
 │   ├── tokens.css          # Design-Tokens (CSS-Variablen, Tailwind-v4-Namen)
 │   ├── components.css      # wn-*-Komponenten, Layer `wn`

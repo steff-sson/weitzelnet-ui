@@ -74,17 +74,18 @@ Die Basis lässt sich pro Umgebung überschreiben, z. B. für lokale Tests.
 Templates werden beim Build der App geholt, nicht als npm-Paket:
 
 ```bash
-mkdir -p vendor/weitzelnet-ui
+# Makefile-Target `theme` in jeder App (theme/ ist gitignored)
+mkdir -p theme/weitzelnet
 curl -fsSL https://github.com/steff-sson/weitzelnet-ui/archive/refs/heads/dist.tar.gz \
-  | tar -xz -C vendor/weitzelnet-ui --strip-components=1
-# → vendor/weitzelnet-ui/v1/templates/{base.html,_components.html}
+  | tar -xz -C theme/weitzelnet --strip-components=3 weitzelnet-ui-dist/v1/templates
+# → theme/weitzelnet/{base.html,_components.html}
 ```
 
-Jinja-Loader auf `vendor/weitzelnet-ui` zeigen lassen, dann:
+Jinja-Suchpfad um `theme/` ergänzen, dann:
 
 ```jinja2
-{% extends "v1/templates/base.html" %}
-{% from "v1/templates/_components.html" import nav_item, card, btn %}
+{% extends "weitzelnet/base.html" %}
+{% from "weitzelnet/_components.html" import nav_item, card, btn %}
 
 {% block sidebar_header %}my-app{% endblock %}
 {% block nav_items %}
