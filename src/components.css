@@ -415,6 +415,31 @@ a.nav-item.is-active {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wn-sev) 45%, transparent);
 }
 
+/* ---------- Dot (Status-Punkt, z. B. Job-Ampel) ----------
+   wn-dot-success / -error / -info / -warning / -neutral (Standard). wn-dot-pulse für „läuft“. */
+
+.wn-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-dot);
+}
+.wn-dot-success { background: var(--color-success-dot); }
+.wn-dot-error { background: var(--color-error-dot); }
+.wn-dot-info { background: var(--color-info-dot); }
+.wn-dot-warning { background: var(--color-warning-dot); }
+.wn-dot-neutral { background: var(--color-neutral-dot); }
+.wn-dot-pulse { animation: wn-dot-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+@keyframes wn-dot-pulse { 50% { opacity: 0.5; } }
+
+/* Bei reduzierter Bewegung kein Pulsieren: der Punkt bleibt stehen */
+@media (prefers-reduced-motion: reduce) {
+  .wn-dot-pulse { animation: none; }
+}
+
 /* ---------- Buttons ---------- */
 
 .wn-btn {

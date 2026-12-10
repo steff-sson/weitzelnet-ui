@@ -168,6 +168,7 @@ Die Macros erzeugen nur `wn-`-Klassen. Eigene Klassen können über den Paramete
 | `wn-mono` | Monospace-Schrift (`--font-mono`) für Inline-Text |
 | `wn-code-block` (+ `wn-code-wrap`) | Block für Transkripte und Logs. Standard: nicht umbrechen, horizontal und vertikal scrollbar (Höhe über `--wn-code-max-height`, Standard 24rem). `wn-code-wrap` bricht um |
 | `wn-hidden` | `display: none !important`. Bewusst kein `.hidden` im Theme |
+| `wn-dot` (+ `wn-dot-success` / `-error` / `-info` / `-warning` / `-neutral`, `wn-dot-pulse`) | Status-Punkt 0,625rem (Job-Ampel). Farben aus den `--color-*-dot`-Tokens, Standard neutral. `wn-dot-pulse` pulsiert für „läuft“, bei `prefers-reduced-motion` steht der Punkt still |
 | `wn-btn-icon` | Quadratischer Icon-only-Button (Modifier zu `wn-btn`), meist über `btn(icon_only=true)` |
 | `wn-badge-critical` / `-high` / `-medium` / `-low` / `-unknown` | Schweregrad-Badge (Rot → Orange → Gelb → Blau → Grau). Für alle Stufen auch `wn-badge-sev-<stufe>`; `info` gibt es nur als `wn-badge-sev-info`, weil `wn-badge-info` die blaue „running“-Variante bleibt |
 | `wn-tag` (+ `wn-tag-accent`, `wn-tag-critical` … `-low`, `-unknown`, `wn-tag-sev-info`) | Kleine eckige Marke für Zusatzmerkmale (KEV, EPSS, exponiert, KI). Neutral, Akzent (Orange) oder in Farben der Schweregrad-Skala |
