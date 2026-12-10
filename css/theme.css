@@ -1,3 +1,7 @@
+/*
+ * LEGACY — wird nicht mehr erweitert. Werte = src/tokens.css (v1).
+ * Bleibt nur, bis die Apps auf das Laufzeit-CSS umgestellt sind.
+ */
 @import "tailwindcss";
 @theme {
   --color-background: #F4F1DE;

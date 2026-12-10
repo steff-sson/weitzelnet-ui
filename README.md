@@ -1,132 +1,161 @@
-# automation-themes
+# weitzelnet-ui
 
-Shared Tailwind theme + Jinja2 components for automation web apps.
-Bright-only design with warm, technical palette.
+Zentrales **Laufzeit-CSS** und Jinja2-Struktur für alle Automation-Apps
+(static-dashboard, livestream-recorder, tonuino-importer, html2md-flask).
 
-## What's inside
+Repo-Name bleibt vorerst `automation-themes` (Umbenennung nach `weitzelnet-ui` folgt).
 
-- `css/theme.css` — `@import "tailwindcss"` + `@theme` (warm bright palette)
-- `templates/base.html` — Sidebar layout with blocks for customization
-- `templates/_components.html` — Jinja2 macros (see below)
+## Konzept
 
-## Installation
+- Alle Apps laden **ein** CSS zur Laufzeit: `https://ui.weitzelnet.com/v1/weitzelnet.css`
+  (Alias `ui.weitzel.app`).
+- Änderung am Theme → GitHub Action baut `dist` → Push auf Branch `dist` → Host zieht
+  den Branch nach SWAG-www → alle Apps zeigen den neuen Look beim nächsten Reload.
+- **Kein App-Rebuild für Look-Änderungen.**
+- Phase 1 = Technik mit heutigem Look. Marken-Redesign ist ein späterer Schritt.
+- Kein Tailwind, kein npm-Build im Theme. Reines CSS mit `wn-`-Klassen und CSS-Variablen.
+
+### Versionierung (v1-Vertrag)
+
+- **v1:** nur das Aussehen ändert sich. Farben, Abstände, Schrift, Komponenten-Look.
+- **Strukturbruch = v2:** Umbenennen oder Entfernen von Blöcken, Macros, `wn-`-Klassen
+  oder CSS-Variablen. Dann entsteht ein eigener Pfad `v2/`, `v1` bleibt unverändert
+  bis die Apps umgezogen sind.
+- Wenn eine Änderung in einer App etwas bricht, wird **die App gefixt**, nicht das Theme.
+
+## Layout
+
+Branch `dist` (Root, Kontrakt v1):
+
+```
+index.html                   Übersicht: Farben und Komponenten
+v1/
+  weitzelnet.css             tokens.css + components.css (eine Datei)
+  tokens.css                 Design-Tokens (CSS-Variablen)
+  lucide.min.js              Icons, gepinnt auf 1.89.0
+  lucide-LICENSE.txt
+  templates/
+    base.html                Struktur-Vertrag (Layout, Blöcke)
+    _components.html         Macros
+  VERSION                    Commit-Hash des main-Stands
+```
+
+Quellen im Repo:
+
+| Pfad | Inhalt |
+|------|--------|
+| `src/tokens.css` | Tokens. Namen = Tailwind-v4-Namen (`--color-surface`, `--radius-xl`, ...) |
+| `src/components.css` | Komponenten in Layer `wn` (Layout, Sidebar, Card, Tabelle, Badge, Button, Input, Toast, Dialog, Touch-Ziele) |
+| `src/index.html` | Referenzseite, wird nach `dist/index.html` kopiert |
+| `templates/` | Jinja2-Templates (base, Macros) |
+| `vendor/` | Lucide 1.89.0 und Lizenz |
+
+## Build
 
 ```bash
-npm install github:steff-sson/automation-themes
+make dist     # erzeugt dist/ (exakt das Layout des Branches dist)
+make clean    # entfernt dist/
 ```
 
-## Usage
+Ohne Tooling: kein npm, kein Tailwind, kein Minify in v1.
 
-### CSS
+Die Action `.github/workflows/dist.yml` führt `make dist` bei jedem Push auf `main` aus und
+force-pusht den Inhalt von `dist/` auf den Branch `dist`.
 
-Create `static/css/style.css` in your app:
+## Einbindung in Apps
 
-```css
-@import "automation-themes/css/theme.css";
-```
+### CSS und Icons
 
-Build Tailwind:
+`base.html` lädt Theme-CSS und Lucide-Icons von `wn_base` (Default: `https://ui.weitzelnet.com/v1`).
+Die Basis lässt sich pro Umgebung überschreiben, z. B. für lokale Tests.
+
+### Templates holen
+
+Templates werden beim Build der App geholt, nicht als npm-Paket:
 
 ```bash
-npx @tailwindcss/cli -i static/css/style.css -o static/css/output.css --minify
+mkdir -p vendor/weitzelnet-ui
+curl -fsSL https://github.com/steff-sson/weitzelnet-ui/archive/refs/heads/dist.tar.gz \
+  | tar -xz -C vendor/weitzelnet-ui --strip-components=1
+# → vendor/weitzelnet-ui/v1/templates/{base.html,_components.html}
 ```
 
-### Templates
+Jinja-Loader auf `vendor/weitzelnet-ui` zeigen lassen, dann:
 
 ```jinja2
-{% extends "automation-themes/templates/base.html" %}
-{% from "automation-themes/templates/_components.html" import nav_item, status_badge, card, input, btn %}
+{% extends "v1/templates/base.html" %}
+{% from "v1/templates/_components.html" import nav_item, card, btn %}
 
 {% block sidebar_header %}my-app{% endblock %}
-{% block sidebar_icon %}zap{% endblock %}
-
 {% block nav_items %}
   {{ nav_item("/", "layout-dashboard", "Dashboard", active=true) }}
   {{ nav_item("/config", "settings", "Config") }}
 {% endblock %}
-
-{% block sidebar_footer %}my-app v1.0.0{% endblock %}
-
 {% block content %}
   {% call card() %}
-    <h2 class="text-base font-semibold text-text mb-3">Title</h2>
-    {{ input("Label", "field_name", placeholder="...") }}
-    {{ btn("Submit") }}
+    <h2 class="wn-card-title">Titel</h2>
+    {{ btn("Speichern") }}
   {% endcall %}
 {% endblock %}
 ```
 
-### Blocks (override in your base.html)
+### Blöcke (v1)
 
-| Block | Default | Purpose |
-|-------|---------|---------|
-| `title` | `Automation` | Page title |
-| `mobile_icon` | `zap` | Lucide icon name (mobile header) |
-| `mobile_header` | `automation` | Mobile header text |
-| `sidebar_icon` | `zap` | Lucide icon name (sidebar) |
-| `sidebar_header` | `automation` | Sidebar title text |
-| `nav_items` | — | Sidebar navigation links |
-| `sidebar_footer` | — | Version / footer text |
-| `head` | — | Extra CSS/JS in `<head>` |
-| `content` | — | Main page content |
-| `scripts` | — | Extra JS at end of `<body>` |
+| Block | Default | Zweck |
+|-------|---------|-------|
+| `title` | `Automation` | Seitentitel |
+| `app_css` | `/static/css/output.css` | App-eigenes CSS (Phase 1: Tailwind-Output der App). Leer überschreiben, wenn die App kein eigenes CSS mehr braucht |
+| `icons_script` | Lucide 1.89.0 von `wn_base` | Icon-Skript |
+| `head` | — | Zusätzliches `<head>`-Material |
+| `mobile_icon` / `mobile_header` | `zap` / `automation` | Kopfzeile ≤767px |
+| `sidebar_icon` / `sidebar_header` | `zap` / `automation` | Seitenleiste |
+| `nav_items` | — | Navigationslinks |
+| `sidebar_footer` | — | Versions- oder Fußtext |
+| `content` | — | Seiteninhalt |
+| `scripts` | — | Zusätzliches JS am Body-Ende |
 
-### Docker
+### Macros (v1)
 
-```dockerfile
-FROM node:20-alpine AS build
-WORKDIR /build
-COPY package*.json .
-RUN npm ci
-COPY . .
-RUN npx @tailwindcss/cli -i ./static/css/style.css -o ./static/css/output.css --minify
-
-FROM python:3.12-slim
-WORKDIR /app
-COPY --from=build /build/static/css/output.css ./static/css/output.css
-COPY . .
-EXPOSE 8000
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
-```
-
-## Macros
-
-### Layout
-
-| Macro | Usage |
+| Macro | Zweck |
 |-------|-------|
-| `nav_item(href, icon, label, active)` | Sidebar navigation link |
-| `card(class="")` | Card container (use with `{% call card() %}`) |
-| `section_header(title, icon)` | Section heading with icon |
+| `nav_item(href, icon, label, active)` | Sidebar-Link |
+| `section_header(title, icon)` | Abschnittsüberschrift |
+| `card(class)` | Karte (`{% call card() %}`) |
+| `metric_card(label, value, status, icon)` | Schlüssel-Wert-Zeile |
+| `stat_card(label, value, change, icon, gradient)` | Kennzahl mit Trend |
+| `gradient_card(title, description, icon, gradient, href)` | Hero-Karte |
+| `status_badge(status, color)` | Status-Pille. `success`, `error`, `warning`, `running`, sonst neutral |
+| `input(label, name, type, placeholder, required, value, class)` | Eingabefeld |
+| `btn(label, type, variant, class)` | Button. `primary` (Standard), `secondary`, `danger`, `success` |
 
-### Forms
+Die Macros erzeugen nur `wn-`-Klassen. Eigene Klassen können über den Parameter `class` ergänzt werden.
 
-| Macro | Usage |
-|-------|-------|
-| `input(label, name, type, placeholder, required, value, class)` | Form input field |
-| `btn(label, type, variant, class)` | Button. Variants: `primary` (default), `secondary`, `danger`, `success` |
+## Farben und Tokens
 
-### Data Display
+Tokens liegen in `src/tokens.css` (`:root`). Für v1 gilt die heutige Palette:
 
-| Macro | Usage |
-|-------|-------|
-| `status_badge(status, color)` | Colored status pill |
-| `metric_card(label, value, status, icon)` | Key-value pair row |
-| `gradient_card(title, description, icon, gradient, href)` | Gradient hero card |
-| `stat_card(label, value, change, icon, gradient)` | Stat with trend indicator |
+| Token | Wert | Verwendung |
+|-------|------|------------|
+| `--color-background` | `#F4F1DE` | Seitenhintergrund |
+| `--color-surface` | `#ffffff` | Karten, Sidebar, Eingaben |
+| `--color-surface-light` | `#f8f6ee` | Hover, sekundäre Flächen |
+| `--color-border` | `#e6e0c5` | Trennlinien |
+| `--color-text` | `#3D405B` | Haupttext |
+| `--color-text-muted` | `#7a7d94` | Nebentext |
+| `--color-accent` | `#3D405B` | Links, Primär-Buttons |
+| `--color-orange` | `#E79B85` | Aktiver Nav-Eintrag |
+| `--color-success` | `#81B29A` | OK |
+| `--color-error` | `#dc2626` | Fehler |
+| `--color-warning` | `#f59e0b` | Warnung |
 
-## Color Palette
+Weitere Status-Töne (`--color-*-text`, `--color-*-dot`, `--color-info-*`), Schrift (`--font-sans`),
+Radius (`--radius-*`), Abstand (`--spacing`), Schatten und Layout-Maße stehen ebenfalls in `tokens.css`.
 
-| Token | Value | Use |
-|-------|-------|-----|
-| `--color-background` | `#F4F1DE` | Page background (warm cream) |
-| `--color-surface` | `#ffffff` | Cards, sidebar, inputs |
-| `--color-surface-light` | `#f8f6ee` | Hover states, secondary surfaces |
-| `--color-border` | `#e6e0c5` | Dividers, subtle borders |
-| `--color-text` | `#3D405B` | Primary text (dark navy) |
-| `--color-text-muted` | `#7a7d94` | Secondary text |
-| `--color-accent` | `#3D405B` | Links, interactive elements |
-| `--color-orange` | `#E79B85` | Warm accent (nav highlights) |
-| `--color-success` | `#81B29A` | OK status |
-| `--color-error` | `#dc2626` | Error status |
-| `--color-warning` | `#f59e0b` | Warning status |
+## Hinweise
+
+- Die Komponenten-Layer `wn` hat niedrigere Priorität als Tailwind-Utilities und unlayered
+  App-CSS. Apps können das Theme in Phase 1 also weiter überschreiben.
+- Breakpoints: Mobile-Layout bis 767px, Desktop ab 768px. Touch-Ziele mindestens 44px
+  (ab 1023px oder bei `pointer: coarse`).
+- `css/theme.css` (Tailwind-v4-Theme für Apps mit `@import`) ist Legacy für die Übergangszeit
+  und wird nicht mehr gepflegt. Werte entsprechen `src/tokens.css`.

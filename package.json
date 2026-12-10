@@ -1,9 +1,9 @@
 {
-  "name": "@steff-sson/automation-themes",
-  "version": "0.1.0",
+  "name": "@steff-sson/weitzelnet-ui",
+  "version": "1.0.0",
   "private": true,
-  "description": "Shared Tailwind theme + Jinja2 components for automation web apps",
-  "devDependencies": {
-    "@tailwindcss/cli": "^4"
+  "description": "weitzelnet-ui: zentrales Laufzeit-CSS (v1) und Jinja2-Struktur-Vertrag für Automation-Apps",
+  "scripts": {
+    "dist": "make dist"
   }
 }

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>weitzelnet-ui v1</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="v1/weitzelnet.css">
+  <script src="v1/lucide.min.js"></script>
+  <style>
+    .wn-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: calc(var(--spacing) * 3); }
+    .wn-swatch { border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); }
+    .wn-swatch-chip { height: 3rem; }
+    .wn-swatch-name { padding: calc(var(--spacing) * 2); font-size: 0.75rem; color: var(--color-text-muted); }
+    .wn-row { display: flex; flex-wrap: wrap; gap: calc(var(--spacing) * 2); align-items: center; }
+  </style>
+</head>
+<body class="wn-app">
+  <main class="wn-main">
+    <div class="wn-content">
+      <h1 style="font-size: 1.5rem; margin: 0 0 calc(var(--spacing) * 1);">weitzelnet-ui <span class="wn-badge">v1</span></h1>
+      <p class="wn-card-text">Zentrales Laufzeit-CSS für alle Apps. Diese Seite ist die Referenz für Farben und Komponenten.</p>
+
+      <div class="wn-section-header"><h2 class="wn-section-title">Farben</h2></div>
+      <div class="wn-swatches">
+        <div class="wn-swatch"><div class="wn-swatch-chip" style="background: var(--color-background)"></div><div class="wn-swatch-name">background</div></div>
+        <div class="wn-swatch"><div class="wn-swatch-chip" style="background: var(--color-surface)"></div><div class="wn-swatch-name">surface</div></div>
+        <div class="wn-swatch"><div class="wn-swatch-chip" style="background: var(--color-surface-light)"></div><div class="wn-swatch-name">surface-light</div></div>
+        <div class="wn-swatch"><div class="wn-swatch-chip" style="background: var(--color-border)"></div><div class="wn-swatch-name">border</div></div>
+        <div class="wn-swatch"><div class="wn-swatch-chip" style="background: var(--color-text)"></div><div class="wn-swatch-name">text</div></div>
+        <div class="wn-swatch"><div class="wn-swatch-chip" style="background: var(--color-text-muted)"></div><div class="wn-swatch-name">text-muted</div></div>
+        <div class="wn-swatch"><div class="wn-swatch-chip" style="background: var(--color-accent)"></div><div class="wn-swatch-name">accent</div></div>
+        <div class="wn-swatch"><div class="wn-swatch-chip" style="background: var(--color-orange)"></div><div class="wn-swatch-name">orange</div></div>
+        <div class="wn-swatch"><div class="wn-swatch-chip" style="background: var(--color-success)"></div><div class="wn-swatch-name">success</div></div>
+        <div class="wn-swatch"><div class="wn-swatch-chip" style="background: var(--color-error)"></div><div class="wn-swatch-name">error</div></div>
+        <div class="wn-swatch"><div class="wn-swatch-chip" style="background: var(--color-warning)"></div><div class="wn-swatch-name">warning</div></div>
+      </div>
+
+      <div class="wn-section-header"><h2 class="wn-section-title">Status</h2></div>
+      <div class="wn-row">
+        <span class="wn-badge wn-badge-success">success</span>
+        <span class="wn-badge wn-badge-error">error</span>
+        <span class="wn-badge wn-badge-warning">warning</span>
+        <span class="wn-badge wn-badge-info">running</span>
+        <span class="wn-badge">no data</span>
+      </div>
+
+      <div class="wn-section-header"><h2 class="wn-section-title">Buttons</h2></div>
+      <div class="wn-row">
+        <button type="button" class="wn-btn wn-btn-primary">primary</button>
+        <button type="button" class="wn-btn wn-btn-secondary">secondary</button>
+        <button type="button" class="wn-btn wn-btn-danger">danger</button>
+        <button type="button" class="wn-btn wn-btn-success">success</button>
+        <button type="button" class="wn-btn wn-btn-primary" id="open-dialog">Dialog öffnen</button>
+      </div>
+
+      <div class="wn-section-header"><h2 class="wn-section-title">Card &amp; Kennzahlen</h2></div>
+      <div class="wn-card">
+        <h3 class="wn-card-title">Timer-Status</h3>
+        <div class="wn-metric">
+          <div class="wn-metric-group"><i data-lucide="clock" class="wn-icon-xs wn-icon-muted"></i><span class="wn-metric-label">Letzter Lauf</span></div>
+          <div class="wn-metric-group"><span class="wn-metric-value">vor 12 min</span><span class="wn-badge wn-badge-success">success</span></div>
+        </div>
+        <div class="wn-metric">
+          <div class="wn-metric-group"><span class="wn-metric-label">Fehler (24h)</span></div>
+          <div class="wn-metric-group"><span class="wn-metric-value">2</span><span class="wn-badge wn-badge-error">error</span></div>
+        </div>
+      </div>
+
+      <div class="wn-card wn-card-hero">
+        <div class="wn-card-icon"><i data-lucide="zap" class="wn-icon wn-icon-accent"></i></div>
+        <h3 class="wn-card-title">Hero-Karte</h3>
+        <p class="wn-card-text">Kurzbeschreibung für Startseiten-Kacheln.</p>
+        <a href="#" class="wn-link"><span>Mehr erfahren</span><i data-lucide="arrow-right" class="wn-icon-xs"></i></a>
+      </div>
+
+      <div class="wn-section-header"><h2 class="wn-section-title">Formular</h2></div>
+      <div class="wn-card">
+        <div class="wn-field">
+          <label class="wn-label" for="demo-name">Name</label>
+          <input class="wn-input" id="demo-name" type="text" placeholder="Eingabe …">
+        </div>
+      </div>
+
+      <div class="wn-section-header"><h2 class="wn-section-title">Tabelle</h2></div>
+      <div class="wn-card">
+        <table class="wn-table">
+          <thead><tr><th>Job</th><th>Status</th><th>Zeit</th></tr></thead>
+          <tbody>
+            <tr><td>auto-health</td><td><span class="wn-badge wn-badge-success">success</span></td><td>07:30</td></tr>
+            <tr><td>auto-security-updates</td><td><span class="wn-badge wn-badge-warning">warning</span></td><td>08:05</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="wn-section-header"><h2 class="wn-section-title">Navigation</h2></div>
+      <div class="wn-card">
+        <nav class="wn-nav" style="padding: 0;">
+          <a class="wn-nav-item is-active" href="#"><i data-lucide="layout-dashboard" class="wn-icon-sm"></i><span>Dashboard</span></a>
+          <a class="wn-nav-item" href="#"><i data-lucide="settings" class="wn-icon-sm"></i><span>Config</span></a>
+        </nav>
+      </div>
+
+      <div class="wn-toast wn-toast-success" role="status">Gespeichert.</div>
+    </div>
+  </main>
+
+  <dialog class="wn-dialog" id="demo-dialog">
+    <h3 class="wn-card-title">Bestätigen</h3>
+    <p class="wn-card-text">Dialog-Beispiel (natives &lt;dialog&gt;).</p>
+    <div class="wn-row" style="justify-content: flex-end; margin-top: calc(var(--spacing) * 4);">
+      <button type="button" class="wn-btn wn-btn-secondary" onclick="this.closest('dialog').close()">Abbrechen</button>
+      <button type="button" class="wn-btn wn-btn-primary" onclick="this.closest('dialog').close()">OK</button>
+    </div>
+  </dialog>
+
+  <script>
+    document.getElementById('open-dialog').addEventListener('click', () => document.getElementById('demo-dialog').showModal());
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
