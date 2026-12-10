@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>weitzelnet-ui v1</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="v1/favicon.svg">
   <link rel="stylesheet" href="v1/weitzelnet.css">
   <script src="v1/lucide.min.js"></script>
   <style>
@@ -52,6 +52,7 @@
         <button type="button" class="wn-btn wn-btn-danger">danger</button>
         <button type="button" class="wn-btn wn-btn-success">success</button>
         <button type="button" class="wn-btn wn-btn-primary" id="open-dialog">Dialog öffnen</button>
+        <a class="wn-btn wn-btn-secondary" href="#alerts">Link als Button (btn(href=…))</a>
       </div>
 
       <div class="wn-section-header"><h2 class="wn-section-title">Card &amp; Kennzahlen</h2></div>
@@ -80,7 +81,65 @@
           <label class="wn-label" for="demo-name">Name</label>
           <input class="wn-input" id="demo-name" type="text" placeholder="Eingabe …">
         </div>
+        <div class="wn-field">
+          <label class="wn-label" for="demo-select">Auswahl (wn-select)</label>
+          <select class="wn-select" id="demo-select">
+            <option>Laufwerk A</option>
+            <option selected>Laufwerk B</option>
+            <option>Laufwerk C</option>
+          </select>
+        </div>
+        <div class="wn-field">
+          <label class="wn-label" for="demo-select-off">Auswahl, deaktiviert</label>
+          <select class="wn-select" id="demo-select-off" disabled><option>Nicht verfügbar</option></select>
+        </div>
       </div>
+
+      <div class="wn-section-header" id="alerts"><h2 class="wn-section-title">Alert</h2></div>
+      <div class="wn-alert wn-alert-info" role="status">
+        <i data-lucide="info" class="wn-icon-sm"></i>
+        <div class="wn-alert-body"><p class="wn-alert-title">Hinweis</p><p class="wn-alert-text">Die Synchronisierung läuft im Hintergrund.</p></div>
+      </div>
+      <div class="wn-alert wn-alert-success" role="status">
+        <i data-lucide="circle-check" class="wn-icon-sm"></i>
+        <div class="wn-alert-body"><p class="wn-alert-text">Import abgeschlossen: 42 Dateien übertragen.</p></div>
+      </div>
+      <div class="wn-alert wn-alert-warning" role="alert">
+        <i data-lucide="triangle-alert" class="wn-icon-sm"></i>
+        <div class="wn-alert-body"><p class="wn-alert-title">Wenig Speicherplatz</p><p class="wn-alert-text">Auf der SD-Karte sind nur noch 200 MB frei.</p></div>
+      </div>
+      <div class="wn-alert wn-alert-error" role="alert">
+        <i data-lucide="circle-alert" class="wn-icon-sm"></i>
+        <div class="wn-alert-body"><p class="wn-alert-text">Verbindung fehlgeschlagen. Bitte erneut versuchen.</p></div>
+      </div>
+
+      <div class="wn-section-header"><h2 class="wn-section-title">Spinner</h2></div>
+      <div class="wn-row">
+        <span class="wn-spinner wn-spinner-sm" role="status" aria-label="Lädt"></span>
+        <span class="wn-spinner" role="status" aria-label="Lädt"></span>
+        <span class="wn-spinner wn-spinner-lg" role="status" aria-label="Lädt"></span>
+        <button type="button" class="wn-btn wn-btn-primary" disabled><span class="wn-spinner wn-spinner-sm"></span>Wird gespeichert …</button>
+      </div>
+
+      <div class="wn-section-header"><h2 class="wn-section-title">Seitentitel</h2></div>
+      <div class="wn-card">
+        <h1 class="wn-page-title">Aufnahmen</h1>
+        <p class="wn-page-subtitle">Mit Untertitel: laufende und beendete Mitschnitte.</p>
+        <h1 class="wn-page-title">Nur Titel</h1>
+        <p class="wn-card-text">Der Abstand unter dem Titel passt sich an, je nachdem ob ein Untertitel folgt.</p>
+      </div>
+
+      <div class="wn-section-header"><h2 class="wn-section-title">Monospace &amp; Code-Block</h2></div>
+      <p class="wn-card-text">Inline: <span class="wn-mono">ffmpeg -i stream.m3u8 -c copy out.ts</span></p>
+      <pre class="wn-code-block" style="margin-top: calc(var(--spacing) * 3);">[07:30:01] auto-health gestartet
+[07:30:04] Prüfe 12 Container … ok
+[07:30:09] Sehr lange Zeile ohne Umbruch: scrollt horizontal, solange wn-code-wrap fehlt — aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+[07:30:10] fertig</pre>
+      <pre class="wn-code-block wn-code-wrap">Umbrechend (wn-code-wrap): Sehr lange Zeile mit Umbruch, damit Transkripte ohne seitliches Scrollen lesbar bleiben — aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Zweite Zeile.</pre>
+
+      <div class="wn-section-header"><h2 class="wn-section-title">Utility</h2></div>
+      <p class="wn-card-text">Dahinter steht ein Element mit <span class="wn-mono">wn-hidden</span>.<span class="wn-hidden"> (Dieser Text ist unsichtbar.)</span></p>
 
       <div class="wn-section-header"><h2 class="wn-section-title">Tabelle</h2></div>
       <div class="wn-card">

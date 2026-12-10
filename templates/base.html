@@ -5,6 +5,7 @@
   Überschreibbar per Variable: wn_base (Default: https://ui.weitzelnet.com/v1).
   Blöcke (v1, nicht umbenennen): title, icons_script, app_css, head, mobile_icon,
   mobile_header, sidebar_icon, sidebar_header, nav_items, sidebar_footer, content, scripts.
+  Ergänzt (optional überschreibbar): favicon (Default: {{ wn_base }}/favicon.svg).
 #}
 <!DOCTYPE html>
 <html lang="de">
@@ -14,6 +15,7 @@
   <title>{% block title %}Automation{% endblock %}</title>
   <link rel="stylesheet" href="{{ wn_base | default('https://ui.weitzelnet.com/v1') }}/weitzelnet.css">
   {% block app_css %}<link rel="stylesheet" href="/static/css/output.css">{% endblock %}
+  {% block favicon %}<link rel="icon" type="image/svg+xml" href="{{ wn_base | default('https://ui.weitzelnet.com/v1') }}/favicon.svg">{% endblock %}
   {% block icons_script %}<script src="{{ wn_base | default('https://ui.weitzelnet.com/v1') }}/lucide.min.js"></script>{% endblock %}
   {% block head %}{% endblock %}
 </head>

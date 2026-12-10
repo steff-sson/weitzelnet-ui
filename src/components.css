@@ -31,6 +31,20 @@ html, body {
 
 button, input, select, textarea { font: inherit; color: inherit; }
 
+/* ---------- Minimaler Reset (nur Theme-Scope, Spezifität 0 via :where) ----------
+ * Für Apps ohne Tailwind-Preflight. Greift nur an wn-Bausteinen; App-CSS und
+ * jede wn-Komponenten-Regel (Spezifität ≥ 0,1,0) überschreiben diese Regeln.
+ */
+:where(.wn-app) :where(.wn-nav a, .wn-sidebar-header a, .wn-mobile-header a, .wn-brand a, a.wn-btn, a.wn-icon-btn, a.wn-nav-item, a.nav-item) {
+  text-decoration: none;
+}
+:where(button.wn-btn, button.wn-icon-btn) {
+  margin: 0;
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 /* ---------- Layout: Seite, Hauptbereich, Inhalt ---------- */
 
 .wn-app {
@@ -375,6 +389,133 @@ main input[type="password"] {
 }
 .wn-input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
 
+/* ---------- Select ---------- */
+
+.wn-select {
+  display: block;
+  width: 100%;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 9) calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  background-color: var(--color-surface-light);
+  /* Pfeil aus zwei Verläufen: folgt --color-text-muted, kein Bild nötig */
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-text-muted) 50%),
+    linear-gradient(135deg, var(--color-text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 1.375rem) 50%, calc(100% - 1rem) 50%;
+  background-size: 0.375rem 0.375rem, 0.375rem 0.375rem;
+  background-repeat: no-repeat;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-text);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.wn-select:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+.wn-select:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Alert (inline im Seitenfluss) ---------- */
+
+.wn-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 3);
+  margin-bottom: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  background: color-mix(in srgb, var(--color-neutral-dot) 10%, var(--color-surface));
+  color: var(--color-text);
+  border: 1px solid color-mix(in srgb, var(--color-neutral-dot) 35%, var(--color-border));
+  border-left: 4px solid var(--color-neutral-dot);
+  border-radius: var(--radius-lg);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.wn-alert > .wn-icon,
+.wn-alert > .wn-icon-sm { margin-top: 0.125rem; }
+.wn-alert-body { flex: 1 1 auto; min-width: 0; }
+.wn-alert-title { margin: 0 0 calc(var(--spacing) * 0.5); font-weight: 600; }
+.wn-alert-text { margin: 0; }
+
+.wn-alert-info { background: color-mix(in srgb, var(--color-info-dot) 10%, var(--color-surface)); border-color: color-mix(in srgb, var(--color-info-dot) 35%, var(--color-border)); border-left-color: var(--color-info-dot); }
+.wn-alert-info > .wn-icon-sm, .wn-alert-info .wn-alert-title { color: var(--color-info-text); }
+.wn-alert-success { background: color-mix(in srgb, var(--color-success-dot) 10%, var(--color-surface)); border-color: color-mix(in srgb, var(--color-success-dot) 35%, var(--color-border)); border-left-color: var(--color-success-dot); }
+.wn-alert-success > .wn-icon-sm, .wn-alert-success .wn-alert-title { color: var(--color-success-text); }
+.wn-alert-warning { background: color-mix(in srgb, var(--color-warning-dot) 10%, var(--color-surface)); border-color: color-mix(in srgb, var(--color-warning-dot) 35%, var(--color-border)); border-left-color: var(--color-warning-dot); }
+.wn-alert-warning > .wn-icon-sm, .wn-alert-warning .wn-alert-title { color: var(--color-warning-text); }
+.wn-alert-error { background: color-mix(in srgb, var(--color-error-dot) 10%, var(--color-surface)); border-color: color-mix(in srgb, var(--color-error-dot) 35%, var(--color-border)); border-left-color: var(--color-error-dot); }
+.wn-alert-error > .wn-icon-sm, .wn-alert-error .wn-alert-title { color: var(--color-error-text); }
+
+/* ---------- Spinner (CSS-only, Farbe = currentColor) ---------- */
+
+.wn-spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  border-radius: var(--radius-full);
+  animation: wn-spin 0.7s linear infinite;
+}
+.wn-spinner-sm { width: 1rem; height: 1rem; }
+.wn-spinner-lg { width: 2rem; height: 2rem; border-width: 3px; }
+
+@keyframes wn-spin { to { transform: rotate(360deg); } }
+@keyframes wn-pulse { 50% { opacity: 0.35; } }
+
+/* Keine Drehung bei reduzierter Bewegung: stehender Ring, der nur sanft pulsiert */
+@media (prefers-reduced-motion: reduce) {
+  .wn-spinner { animation: wn-pulse 1.6s ease-in-out infinite; }
+}
+
+/* ---------- Seitentitel ---------- */
+
+.wn-page-title {
+  margin: 0 0 calc(var(--spacing) * 6);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.wn-page-title:has(+ .wn-page-subtitle) { margin-bottom: var(--spacing); }
+.wn-page-subtitle {
+  margin: 0 0 calc(var(--spacing) * 6);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Monospace / Code-Block (Transkripte, Logs) ---------- */
+
+.wn-mono { font-family: var(--font-mono); }
+
+.wn-code-block {
+  margin: 0 0 calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  max-height: var(--wn-code-max-height);
+  overflow: auto;
+  background: var(--color-surface-light);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: pre;          /* Standard: nicht umbrechen, horizontal scrollen */
+  tab-size: 4;
+}
+.wn-code-block.wn-code-wrap,
+.wn-code-wrap > .wn-code-block {
+  white-space: pre-wrap;     /* Umbrechend wählbar: class="wn-code-block wn-code-wrap" */
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Utility ---------- */
+
+.wn-hidden { display: none !important; }
+
 /* ---------- Toast ---------- */
 
 .wn-toast {
@@ -480,6 +621,8 @@ main input[type="password"] {
   .wn-input,
   main input[type="text"],
   main input[type="password"] { min-height: var(--wn-touch-min); }
+
+  .wn-select { min-height: var(--wn-touch-min); }
 
   .wn-touch,
   main button.touch-target { min-width: var(--wn-touch-min); min-height: var(--wn-touch-min); }

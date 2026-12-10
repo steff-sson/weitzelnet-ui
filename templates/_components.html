@@ -1,6 +1,6 @@
 {#
   weitzelnet-ui — _components.html (Struktur-Vertrag v1)
-  Usage: {% from "_components.html" import nav_item, status_badge, section_header, metric_card, gradient_card, stat_card, card, input, btn %}
+  Usage: {% from "_components.html" import nav_item, status_badge, section_header, metric_card, gradient_card, stat_card, card, input, btn, select, alert %}
   Signaturen sind v1-stabil. Klassen: wn-* (siehe components.css).
 #}
 
@@ -104,10 +104,56 @@
 </div>
 {%- endmacro %}
 
-{%- macro btn(label, type="submit", variant="primary", class="") %}
+{#
+  btn: ohne href ein <button>, mit href ein <a class="wn-btn …"> (type wird dann ignoriert).
+#}
+{%- macro btn(label, type="submit", variant="primary", class="", href=None) %}
 {% set variants = ['primary', 'secondary', 'danger', 'success'] %}
 {% set v = variant if variant in variants else 'primary' %}
+{% if href %}
+<a href="{{ href }}" class="wn-btn wn-btn-{{ v }} {{ class }}">
+  {{ label }}
+</a>
+{% else %}
 <button type="{{ type }}" class="wn-btn wn-btn-{{ v }} {{ class }}">
   {{ label }}
 </button>
+{% endif %}
+{%- endmacro %}
+
+{#
+  select: options = Liste (Wert = Anzeige), Liste von (Wert, Anzeige)-Paaren oder dict {Wert: Anzeige}.
+  value = vorausgewählter Wert. id optional (verknüpft Label und Select).
+#}
+{%- macro select(label, name, options, value="", required=false, class="", id=None) %}
+{% set items = options.items() if options is mapping else options %}
+<div class="wn-field">
+  <label class="wn-label"{% if id %} for="{{ id }}"{% endif %}>{{ label }}</label>
+  <select name="{{ name }}"{% if id %} id="{{ id }}"{% endif %} {% if required %}required{% endif %}
+          class="wn-select {{ class }}">
+    {% for o in items %}
+    {% set ov = o if o is string else o[0] %}
+    {% set ol = o if o is string else o[1] %}
+    <option value="{{ ov }}"{% if ov|string == value|string %} selected{% endif %}>{{ ol }}</option>
+    {% endfor %}
+  </select>
+</div>
+{%- endmacro %}
+
+{#
+  alert: Inline-Hinweis. variant: info (Standard), success, warning, error.
+  Text als Parameter message oder als {% call alert(variant="error") %}…{% endcall %}.
+  icon optional (Lucide-Name), Standard je Variante.
+#}
+{%- macro alert(message="", variant="info", title=None, icon=None, class="") %}
+{% set variants = ['info', 'success', 'warning', 'error'] %}
+{% set v = variant if variant in variants else 'info' %}
+{% set icons = {'info': 'info', 'success': 'circle-check', 'warning': 'triangle-alert', 'error': 'circle-alert'} %}
+<div class="wn-alert wn-alert-{{ v }} {{ class }}" role="{{ 'alert' if v in ['warning', 'error'] else 'status' }}">
+  <i data-lucide="{{ icon or icons[v] }}" class="wn-icon-sm"></i>
+  <div class="wn-alert-body">
+    {% if title %}<p class="wn-alert-title">{{ title }}</p>{% endif %}
+    {% if caller is defined %}{{ caller() }}{% else %}<p class="wn-alert-text">{{ message }}</p>{% endif %}
+  </div>
+</div>
 {%- endmacro %}

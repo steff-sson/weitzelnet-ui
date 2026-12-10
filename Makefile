@@ -16,6 +16,7 @@ dist: clean
 	cp templates/base.html templates/_components.html $(DIST)/$(V1)/templates/
 	cp vendor/lucide.min.js vendor/lucide-LICENSE.txt $(DIST)/$(V1)/
 	cp src/tokens.css $(DIST)/$(V1)/tokens.css
+	cp src/favicon.svg $(DIST)/$(V1)/favicon.svg
 	{ printf '/* weitzelnet-ui v1 · build %s */\n' '$(WN_VERSION)'; cat src/tokens.css src/components.css; } > $(DIST)/$(V1)/weitzelnet.css
 	printf '%s\n' '$(WN_VERSION)' > $(DIST)/$(V1)/VERSION
 	cp src/index.html $(DIST)/index.html

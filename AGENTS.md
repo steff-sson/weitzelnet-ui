@@ -17,6 +17,7 @@ weitzelnet-ui/
 ├── src/
 │   ├── tokens.css          # Design-Tokens (CSS-Variablen, Tailwind-v4-Namen)
 │   ├── components.css      # wn-*-Komponenten, Layer `wn`
+│   ├── favicon.svg         # Platzhalter-Favicon → dist/v1/favicon.svg
 │   └── index.html          # Referenzseite → dist/index.html
 ├── templates/
 │   ├── base.html           # Struktur-Vertrag v1 (Blöcke, lädt weitzelnet.css + Lucide)
@@ -35,6 +36,7 @@ Branch `dist` enthält im Root exakt:
 
 - `index.html`
 - `v1/weitzelnet.css`, `v1/tokens.css`
+- `v1/favicon.svg` (Ergänzung, v1-kompatibel)
 - `v1/lucide.min.js`, `v1/lucide-LICENSE.txt`
 - `v1/templates/base.html`, `v1/templates/_components.html`
 - `v1/VERSION` (Commit-Hash des main-Stands)
@@ -42,6 +44,7 @@ Branch `dist` enthält im Root exakt:
 ## Versionierungsregel
 
 - **v1:** nur Aussehen ändert sich (Werte in tokens.css, Styles in components.css).
+- **Ergänzen ist erlaubt** (neue Klassen, Blöcke, Macros, optionale Macro-Parameter, neue Dateien im Kontrakt). Bestehendes bleibt unverändert.
 - **Strukturbruch = v2:** Blöcke, Macros, `wn-`-Klassen oder Variablen umbenennen/entfernen → neuer Pfad `v2/`.
 - Bricht eine Theme-Änderung eine App → App fixen, nicht das Theme aufweichen.
 

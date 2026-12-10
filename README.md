@@ -32,6 +32,7 @@ index.html                   Übersicht: Farben und Komponenten
 v1/
   weitzelnet.css             tokens.css + components.css (eine Datei)
   tokens.css                 Design-Tokens (CSS-Variablen)
+  favicon.svg                Platzhalter-Favicon (Theme-Farben), Default in base.html
   lucide.min.js              Icons, gepinnt auf 1.89.0
   lucide-LICENSE.txt
   templates/
@@ -45,7 +46,8 @@ Quellen im Repo:
 | Pfad | Inhalt |
 |------|--------|
 | `src/tokens.css` | Tokens. Namen = Tailwind-v4-Namen (`--color-surface`, `--radius-xl`, ...) |
-| `src/components.css` | Komponenten in Layer `wn` (Layout, Sidebar, Card, Tabelle, Badge, Button, Input, Toast, Dialog, Touch-Ziele) |
+| `src/components.css` | Komponenten in Layer `wn` (Layout, Sidebar, Card, Tabelle, Badge, Button, Input, Select, Alert, Spinner, Seitentitel, Code-Block, Toast, Dialog, Touch-Ziele) |
+| `src/favicon.svg` | Platzhalter-Favicon, wird nach `dist/v1/favicon.svg` kopiert |
 | `src/index.html` | Referenzseite, wird nach `dist/index.html` kopiert |
 | `templates/` | Jinja2-Templates (base, Macros) |
 | `vendor/` | Lucide 1.89.0 und Lizenz |
@@ -107,6 +109,7 @@ Jinja-Suchpfad um `theme/` ergänzen, dann:
 | `title` | `Automation` | Seitentitel |
 | `app_css` | `/static/css/output.css` | App-eigenes CSS (Phase 1: Tailwind-Output der App). Leer überschreiben, wenn die App kein eigenes CSS mehr braucht |
 | `icons_script` | Lucide 1.89.0 von `wn_base` | Icon-Skript |
+| `favicon` | `<link rel="icon">` auf `{wn_base}/favicon.svg` | Favicon. Leer oder mit eigenem Icon überschreiben (Ergänzung, v1-kompatibel) |
 | `head` | — | Zusätzliches `<head>`-Material |
 | `mobile_icon` / `mobile_header` | `zap` / `automation` | Kopfzeile ≤767px |
 | `sidebar_icon` / `sidebar_header` | `zap` / `automation` | Seitenleiste |
@@ -127,9 +130,34 @@ Jinja-Suchpfad um `theme/` ergänzen, dann:
 | `gradient_card(title, description, icon, gradient, href)` | Hero-Karte |
 | `status_badge(status, color)` | Status-Pille. `success`, `error`, `warning`, `running`, sonst neutral |
 | `input(label, name, type, placeholder, required, value, class)` | Eingabefeld |
-| `btn(label, type, variant, class)` | Button. `primary` (Standard), `secondary`, `danger`, `success` |
+| `btn(label, type, variant, class, href)` | Button. `primary` (Standard), `secondary`, `danger`, `success`. Mit `href` entsteht ein `<a class="wn-btn …">`, ohne `href` unverändert ein `<button>` |
+| `select(label, name, options, value, required, class, id)` | Auswahlfeld (`wn-select`). `options`: Liste (Wert = Anzeige), Liste von `(Wert, Anzeige)`-Paaren oder dict `{Wert: Anzeige}`. `value` = vorgewählter Wert. `id` optional, verknüpft Label und Feld |
+| `alert(message, variant, title, icon, class)` | Hinweis im Seitenfluss. `variant`: `info` (Standard), `success`, `warning`, `error`. Text per `message` oder als `{% call alert(variant="error") %}…{% endcall %}`. `icon` optional (Lucide-Name) |
 
 Die Macros erzeugen nur `wn-`-Klassen. Eigene Klassen können über den Parameter `class` ergänzt werden.
+
+### Klassen ohne Macro (Ergänzungen, v1-kompatibel)
+
+| Klasse | Zweck |
+|--------|-------|
+| `wn-select` | Auswahlfeld passend zu `wn-input`, eigener Pfeil, 44px Touch-Höhe (≤1023px / `pointer: coarse`) |
+| `wn-alert` + `wn-alert-info` / `-success` / `-warning` / `-error` | Inline-Hinweis. Innen `wn-alert-body`, `wn-alert-title`, `wn-alert-text`; Icon als `<i data-lucide class="wn-icon-sm">` davor |
+| `wn-spinner` (+ `wn-spinner-sm` / `wn-spinner-lg`) | CSS-only Ladeanzeige, Farbe = `currentColor` (funktioniert auch in Buttons). Bei `prefers-reduced-motion` pulsiert sie statt zu drehen |
+| `wn-page-title` (+ `wn-page-subtitle`) | Seitenüberschrift. Folgt ein Untertitel direkt darauf, rückt der Abstand automatisch zusammen |
+| `wn-mono` | Monospace-Schrift (`--font-mono`) für Inline-Text |
+| `wn-code-block` (+ `wn-code-wrap`) | Block für Transkripte und Logs. Standard: nicht umbrechen, horizontal und vertikal scrollbar (Höhe über `--wn-code-max-height`, Standard 24rem). `wn-code-wrap` bricht um |
+| `wn-hidden` | `display: none !important`. Bewusst kein `.hidden` im Theme |
+
+### Minimaler Reset
+
+Für Apps ohne Tailwind-Preflight gibt es einen kleinen Reset nur im Theme-Scope (Layer `wn`, Spezifität 0 über `:where()`):
+Links in Navigation, Kopfzeile und Buttons ohne Unterstrich; `wn-btn`/`wn-icon-btn` als `<button>` ohne Browser-Rand, `margin: 0`
+und `appearance: none`. `box-sizing: border-box` gilt bereits global im Layer. App-CSS und jede `wn-`-Regel überschreiben den Reset.
+
+### Favicon
+
+`base.html` setzt im Block `favicon` standardmäßig `{wn_base}/favicon.svg` (Platzhalter in Theme-Farben bis zum Markenauftritt).
+Apps mit eigenem Icon überschreiben den Block `favicon`.
 
 ## Farben und Tokens
 
