@@ -1,6 +1,6 @@
 # weitzelnet-ui
 
-Zentrales Laufzeit-CSS und Jinja2-Struktur (v1) für die Automation-Apps.
+Zentrales Laufzeit-CSS und Jinja2-Struktur (v1) für die Automation-Apps. Sichtbarer Name: „Läuft bei mir“ (technische Namen bleiben).
 Apps laden das CSS zur Laufzeit von `https://ui.weitzelnet.com/v1/` (Alias `ui.weitzel.app`).
 
 ## Stack
@@ -17,12 +17,12 @@ weitzelnet-ui/
 ├── src/
 │   ├── tokens.css          # Design-Tokens (CSS-Variablen, Tailwind-v4-Namen)
 │   ├── components.css      # wn-*-Komponenten, Layer `wn`
-│   ├── favicon.svg         # Platzhalter-Favicon → dist/v1/favicon.svg
+│   ├── favicon.svg         # Favicon → dist/v1/favicon.svg
 │   └── index.html          # Referenzseite → dist/index.html
 ├── templates/
 │   ├── base.html           # Struktur-Vertrag v1 (Blöcke, lädt weitzelnet.css + Lucide)
 │   └── _components.html    # Macros v1 (nur wn-*-Klassen)
-├── vendor/                 # lucide.min.js (1.89.0) + Lizenz
+├── vendor/                 # lucide.min.js (1.89.0) + Lizenz; fonts/ (woff2 + OFL) → dist/v1/fonts/
 ├── css/theme.css           # LEGACY: Tailwind-v4-Theme für Apps in der Übergangszeit
 ├── .github/workflows/dist.yml
 ├── Makefile                # make dist / make clean
@@ -38,6 +38,7 @@ Branch `dist` enthält im Root exakt:
 - `v1/weitzelnet.css`, `v1/tokens.css`
 - `v1/favicon.svg` (Ergänzung, v1-kompatibel)
 - `v1/lucide.min.js`, `v1/lucide-LICENSE.txt`
+- `v1/fonts/*.woff2`, `v1/fonts/*-LICENSE.txt` (Ergänzung; relativ aus tokens.css/weitzelnet.css geladen, Server braucht CORS-Kopf)
 - `v1/templates/base.html`, `v1/templates/_components.html`
 - `v1/VERSION` (Commit-Hash des main-Stands)
 
@@ -55,6 +56,11 @@ Branch `dist` enthält im Root exakt:
 - Media-Queries nutzen feste Werte (767px / 768px / 1023px), weil CSS-Variablen dort nicht gehen.
 - Block- und Macro-Signaturen aus README sind v1-stabil.
 - `css/theme.css` nicht mehr erweitern. Werte in `src/tokens.css` pflegen.
+- Dunkel nur mit `data-theme="auto"` oder `"dark"` am `<html>`. Die beiden Dunkelblöcke in `tokens.css` müssen gleich bleiben.
+- Schrift auf gefüllten Flächen über `--color-on-*`, kein festes `#fff`.
+- `--color-accent` ist Fläche, `--color-orange` ist Schrift.
+- Young Serif (`--font-display`) nur 400. Keine externen Schrift-Anfragen.
+- Stände (`stand()`): immer mit Wort, nie unter 24px, unbekannter Stand ohne Zeichen. Pfade stehen im Macro und noch einmal in `src/index.html`.
 
 ## Commands
 

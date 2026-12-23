@@ -12,7 +12,7 @@ Repo-Name bleibt vorerst `automation-themes` (Umbenennung nach `weitzelnet-ui` f
 - Änderung am Theme → GitHub Action baut `dist` → Push auf Branch `dist` → Host zieht
   den Branch nach SWAG-www → alle Apps zeigen den neuen Look beim nächsten Reload.
 - **Kein App-Rebuild für Look-Änderungen.**
-- Phase 1 = Technik mit heutigem Look. Marken-Redesign ist ein späterer Schritt.
+- Auftritt: „Läuft bei mir“ (siehe unten).
 - Kein Tailwind, kein npm-Build im Theme. Reines CSS mit `wn-`-Klassen und CSS-Variablen.
 
 ### Versionierung (v1-Vertrag)
@@ -32,7 +32,8 @@ index.html                   Übersicht: Farben und Komponenten
 v1/
   weitzelnet.css             tokens.css + components.css (eine Datei)
   tokens.css                 Design-Tokens (CSS-Variablen)
-  favicon.svg                Platzhalter-Favicon (Theme-Farben), Default in base.html
+  favicon.svg                Favicon „Läuft bei mir“, Default in base.html
+  fonts/                     woff2 (latin) und Lizenztexte
   lucide.min.js              Icons, gepinnt auf 1.89.0
   lucide-LICENSE.txt
   templates/
@@ -47,10 +48,10 @@ Quellen im Repo:
 |------|--------|
 | `src/tokens.css` | Tokens. Namen = Tailwind-v4-Namen (`--color-surface`, `--radius-xl`, ...) |
 | `src/components.css` | Komponenten in Layer `wn` (Layout, Sidebar, Card, Tabelle, Badge, Button, Input, Select, Alert, Spinner, Seitentitel, Code-Block, Schweregrad-Badges, Tags, Toast, Dialog, Touch-Ziele) |
-| `src/favicon.svg` | Platzhalter-Favicon, wird nach `dist/v1/favicon.svg` kopiert |
+| `src/favicon.svg` | Favicon, wird nach `dist/v1/favicon.svg` kopiert |
 | `src/index.html` | Referenzseite, wird nach `dist/index.html` kopiert |
 | `templates/` | Jinja2-Templates (base, Macros) |
-| `vendor/` | Lucide 1.89.0 und Lizenz |
+| `vendor/` | Lucide 1.89.0 und Lizenz, `fonts/` mit den Schriften und OFL-Texten |
 
 ## Build
 
@@ -106,13 +107,13 @@ Jinja-Suchpfad um `theme/` ergänzen, dann:
 
 | Block | Default | Zweck |
 |-------|---------|-------|
-| `title` | `Automation` | Seitentitel |
+| `title` | `Läuft bei mir` | Seitentitel |
 | `app_css` | `/static/css/output.css` | App-eigenes CSS (Phase 1: Tailwind-Output der App). Leer überschreiben, wenn die App kein eigenes CSS mehr braucht |
 | `icons_script` | Lucide 1.89.0 von `wn_base` | Icon-Skript |
 | `favicon` | `<link rel="icon">` auf `{wn_base}/favicon.svg` | Favicon. Leer oder mit eigenem Icon überschreiben (Ergänzung, v1-kompatibel) |
 | `head` | — | Zusätzliches `<head>`-Material |
-| `mobile_icon` / `mobile_header` | `zap` / `automation` | Kopfzeile ≤767px |
-| `sidebar_icon` / `sidebar_header` | `zap` / `automation` | Seitenleiste |
+| `mobile_icon` / `mobile_header` | `zap` / `Läuft bei mir` | Kopfzeile ≤767px |
+| `sidebar_icon` / `sidebar_header` | `zap` / `Läuft bei mir` | Seitenleiste |
 | `nav_items` | — | Navigationslinks |
 | `sidebar_footer` | — | Versions- oder Fußtext |
 | `content` | — | Seiteninhalt |
@@ -132,6 +133,7 @@ Jinja-Suchpfad um `theme/` ergänzen, dann:
 | `input(label, name, type, placeholder, required, value, class, id, attrs)` | Eingabefeld. Mit `id` bekommt das Feld eine ID und das Label ein `for` |
 | `btn(label, type, variant, class, href, id, attrs, icon, icon_only, spinner, label_id)` | Button. `primary` (Standard), `secondary`, `danger`, `success`. Mit `href` entsteht ein `<a class="wn-btn …">`, ohne `href` unverändert ein `<button>` |
 | `select(label, name, options, value, required, class, id, attrs)` | Auswahlfeld (`wn-select`). `options`: Liste (Wert = Anzeige), Liste von `(Wert, Anzeige)`-Paaren oder dict `{Wert: Anzeige}`. `value` = vorgewählter Wert. `id` optional, verknüpft Label und Feld |
+| `stand(status, label, class, id, attrs)` | Zustand als Zeichnung mit Wort (`wn-stand`), siehe „Stände“ |
 | `alert(message, variant, title, icon, class)` | Hinweis im Seitenfluss. `variant`: `info` (Standard), `success`, `warning`, `error`. Text per `message` oder als `{% call alert(variant="error") %}…{% endcall %}`. `icon` optional (Lucide-Name) |
 
 Die Macros erzeugen nur `wn-`-Klassen. Eigene Klassen können über den Parameter `class` ergänzt werden.
@@ -167,6 +169,8 @@ Die Macros erzeugen nur `wn-`-Klassen. Eigene Klassen können über den Paramete
 | `wn-page-title` (+ `wn-page-subtitle`) | Seitenüberschrift. Folgt ein Untertitel direkt darauf, rückt der Abstand automatisch zusammen |
 | `wn-mono` | Monospace-Schrift (`--font-mono`) für Inline-Text |
 | `wn-code-block` (+ `wn-code-wrap`) | Block für Transkripte und Logs. Standard: nicht umbrechen, horizontal und vertikal scrollbar (Höhe über `--wn-code-max-height`, Standard 24rem). `wn-code-wrap` bricht um |
+| `wn-menu-btn` | Modifier zu `wn-icon-btn`: „Menü“-Knopf mit Rand in der mobilen Kopfzeile |
+| `wn-kringel` | Ein Wort mit dem Stift einkringeln (Ausfall) |
 | `wn-hidden` | `display: none !important`. Bewusst kein `.hidden` im Theme |
 | `wn-dot` (+ `wn-dot-success` / `-error` / `-info` / `-warning` / `-neutral`, `wn-dot-pulse`) | Status-Punkt 0,625rem (Job-Ampel). Farben aus den `--color-*-dot`-Tokens, Standard neutral. `wn-dot-pulse` pulsiert für „läuft“, bei `prefers-reduced-motion` steht der Punkt still |
 | `wn-btn-icon` | Quadratischer Icon-only-Button (Modifier zu `wn-btn`), meist über `btn(icon_only=true)` |
@@ -183,29 +187,89 @@ und `appearance: none`. `box-sizing: border-box` gilt bereits global im Layer. A
 
 ### Favicon
 
-`base.html` setzt im Block `favicon` standardmäßig `{wn_base}/favicon.svg` (Platzhalter in Theme-Farben bis zum Markenauftritt).
+`base.html` setzt im Block `favicon` standardmäßig `{wn_base}/favicon.svg`.
 Apps mit eigenem Icon überschreiben den Block `favicon`.
 
-## Farben und Tokens
+## Auftritt „Läuft bei mir“
 
-Tokens liegen in `src/tokens.css` (`:root`). Für v1 gilt die heutige Palette:
+Sichtbarer Name ist „Läuft bei mir“. Technische Namen bleiben: Präfix `wn-`, `weitzelnet.css`,
+`ui.weitzelnet.com`, Paket- und Repo-Name.
 
-| Token | Wert | Verwendung |
-|-------|------|------------|
-| `--color-background` | `#F4F1DE` | Seitenhintergrund |
-| `--color-surface` | `#ffffff` | Karten, Sidebar, Eingaben |
-| `--color-surface-light` | `#f8f6ee` | Hover, sekundäre Flächen |
-| `--color-border` | `#e6e0c5` | Trennlinien |
-| `--color-text` | `#3D405B` | Haupttext |
-| `--color-text-muted` | `#7a7d94` | Nebentext |
-| `--color-accent` | `#3D405B` | Links, Primär-Buttons |
-| `--color-orange` | `#E79B85` | Aktiver Nav-Eintrag |
-| `--color-success` | `#81B29A` | OK |
-| `--color-error` | `#dc2626` | Fehler |
-| `--color-warning` | `#f59e0b` | Warnung |
+Grundregel: Schwarz zeichnet, Rot ist der Hausschuh. Fehler sind beerenfarben, damit sie
+nie wie ein Hauptknopf aussehen.
 
-Weitere Status-Töne (`--color-*-text`, `--color-*-dot`, `--color-info-*`), Schrift (`--font-sans`),
-Radius (`--radius-*`), Abstand (`--spacing`), Schatten und Layout-Maße stehen ebenfalls in `tokens.css`.
+### Farben und Tokens
+
+Tokens liegen in `src/tokens.css`.
+
+| Token | hell | dunkel | Verwendung |
+|-------|------|--------|------------|
+| `--color-background` | `#ffffff` | `#161314` | Seitenhintergrund, Seitenleiste |
+| `--color-surface` | `#ffffff` | `#1d191a` | Eingaben, Menü auf dem Handy |
+| `--color-surface-light` | `#f5f4f4` | `#272223` | Hover, Code-Block |
+| `--color-border` | `#dedbdb` | `#413a3b` | Trennlinien |
+| `--color-text` | `#171415` | `#f6f3f1` | Text und gezeichnete Ränder |
+| `--color-text-muted` | `#5e585a` | `#bab2b4` | Nebentext |
+| `--color-accent` | `#d2300f` | `#cf3715` | Rot als **Fläche** (Primär-Knopf, Hausschuhe) |
+| `--color-orange` | `#d2300f` | `#ff7e5e` | Rot als **Schrift** (Links, Fokusrahmen) |
+| `--color-success` | `#2f2b2c` | `#4a4446` | Erfolg-Knopf |
+| `--color-error` | `#8a0f5c` | `#a81d72` | Fehler (Beere) |
+| `--color-warning` | `#d99000` | `#f0a92e` | Warnung |
+
+Ergänzt: `--color-on-accent`, `--color-on-error`, `--color-on-success` (Schrift auf gefüllten
+Flächen), `--font-display`, `--font-hand`. Status-Töne, Schweregrade, Radius, Abstand, Schatten
+und Layout-Maße stehen ebenfalls in `tokens.css`.
+
+### Dunkelmodus
+
+| `<html …>` | Ergebnis |
+|------------|----------|
+| ohne Attribut | immer hell (bereits ausgelieferte Apps kippen nicht) |
+| `data-theme="auto"` | folgt dem System (setzt `base.html`) |
+| `data-theme="dark"` | immer dunkel |
+| `data-theme="light"` | immer hell |
+
+Eigene App-Farben (z. B. `bg-gray-100`) drehen nicht mit. Dafür Tokens verwenden.
+
+### Schriften
+
+Selbst gehostet unter `v1/fonts/` (latin, SIL Open Font License, Texte liegen daneben),
+`@font-face` in `tokens.css`, keine Anfragen an fremde Server.
+
+| Schrift | Variable | Einsatz |
+|---------|----------|---------|
+| Young Serif 400 | `--font-display` | Überschriften, große Zahlen. Nie fett |
+| Alegreya Sans 400/500/700 | `--font-sans` | Text und Bedienung |
+| Reenie Beanie 400 | `--font-hand` | Randnotizen. Nie unter 1.6rem, nie für Bedienung |
+| Courier Prime 400 | `--font-mono` | nur Code |
+
+**Server:** Schriften von einer anderen Domain lädt der Browser nur mit CORS-Kopf. `v1/fonts/`
+braucht `Access-Control-Allow-Origin` (z. B. `*`), sonst sehen die Apps Ersatzschriften.
+
+### Stände
+
+Macro `stand(status, label=None, class="", id=None, attrs=None)`, Zeichnung als Inline-SVG,
+immer mit Wort.
+
+| `status` | Wort | Bedeutung |
+|----------|------|-----------|
+| `laeuft` | läuft | alles gut |
+| `laeuft-wieder` | läuft wieder | nach Störung oder Reparatur |
+| `hinkt` | hinkt | geht mit Einschränkung |
+| `sitzt` | sitzt | pausiert, wartet |
+| `liegt` | liegt | ausgefallen, braucht jemanden |
+
+„läuft“ und „läuft wieder“ werden auch so angenommen. Unbekannter Stand: nur das Wort, kein Zeichen.
+
+```jinja2
+{% from "weitzelnet/_components.html" import stand %}
+{{ stand("hinkt") }}
+{{ stand("liegt", label="liegt seit 18:12") }}
+```
+
+Klassen: `wn-stand`, `wn-stand-<status>`, `wn-stand-bild`, `wn-stand-wort`, `wn-stand-schuh`,
+`wn-stand-pflaster`. `wn-kringel` kringelt ein einzelnes Wort ein. `status_badge`, `wn-badge`
+und `wn-dot` funktionieren weiter.
 
 ## Hinweise
 
