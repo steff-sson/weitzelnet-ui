@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="auto">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>weitzelnet-ui v1</title>
+  <title>Läuft bei mir: Bausteine (v1)</title>
   <link rel="icon" type="image/svg+xml" href="v1/favicon.svg">
   <link rel="stylesheet" href="v1/weitzelnet.css">
   <script src="v1/lucide.min.js"></script>
@@ -13,13 +13,39 @@
     .wn-swatch-chip { height: 3rem; }
     .wn-swatch-name { padding: calc(var(--spacing) * 2); font-size: 0.75rem; color: var(--color-text-muted); }
     .wn-row { display: flex; flex-wrap: wrap; gap: calc(var(--spacing) * 2); align-items: center; }
+    div.wn-row + div.wn-row { margin-top: calc(var(--spacing) * 3); }
+    .ref-hand { font-family: var(--font-hand); font-size: 1.95rem; line-height: 1; }
+    .ref-mark { display: block; max-width: 100%; }
   </style>
 </head>
 <body class="wn-app">
+  <div class="wn-mobile-header fixed">
+    <div class="wn-brand">Läuft bei mir</div>
+    <button type="button" class="wn-icon-btn wn-menu-btn" onclick="toggleSidebar()">Menü</button>
+  </div>
+  <div class="wn-overlay sidebar-overlay" onclick="toggleSidebar()"></div>
+
   <main class="wn-main">
     <div class="wn-content">
-      <h1 style="font-size: 1.5rem; margin: 0 0 calc(var(--spacing) * 1);">weitzelnet-ui <span class="wn-badge">v1</span></h1>
-      <p class="wn-card-text">Zentrales Laufzeit-CSS für alle Apps. Diese Seite ist die Referenz für Farben und Komponenten.</p>
+      <h1 class="wn-page-title">Läuft bei mir</h1>
+      <p class="wn-page-subtitle">Die gemeinsamen Bausteine aller Anwendungen (Theme v1). Diese Seite zeigt Farben, Schriften und Komponenten.</p>
+
+      <div class="wn-section-header" id="staende"><h2 class="wn-section-title">Stände</h2></div>
+      <div class="wn-row" style="gap: calc(var(--spacing) * 6);">
+        <span class="wn-stand wn-stand-laeuft"><svg class="wn-stand-bild" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M11 2C10.5 8 7.5 12 6 17.5M13 2C14 9 16 12 17 17.5"/><path class="wn-stand-schuh" transform="translate(6 18) rotate(12)" d="M-2 -1.2C-3.4 0 -3.4 3.5 -1.6 3.5L4 3.5C6.6 3.5 6.6 .5 4.2 0C3 -.3 2 -.8 1.2 -1.8C.2 -.6 -1 -.7 -2 -1.2Z"/><path class="wn-stand-schuh" transform="translate(17 18)" d="M-2 -1.2C-3.4 0 -3.4 3.5 -1.6 3.5L4 3.5C6.6 3.5 6.6 .5 4.2 0C3 -.3 2 -.8 1.2 -1.8C.2 -.6 -1 -.7 -2 -1.2Z"/></svg><span class="wn-stand-wort">läuft</span></span>
+        <span class="wn-stand wn-stand-laeuft-wieder"><svg class="wn-stand-bild" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M11 2C10.5 8 7.5 12 6 17.5M13 2C14 9 16 12 17 17.5"/><path class="wn-stand-schuh" transform="translate(6 18) rotate(12)" d="M-2 -1.2C-3.4 0 -3.4 3.5 -1.6 3.5L4 3.5C6.6 3.5 6.6 .5 4.2 0C3 -.3 2 -.8 1.2 -1.8C.2 -.6 -1 -.7 -2 -1.2Z"/><path class="wn-stand-schuh" transform="translate(17 18)" d="M-2 -1.2C-3.4 0 -3.4 3.5 -1.6 3.5L4 3.5C6.6 3.5 6.6 .5 4.2 0C3 -.3 2 -.8 1.2 -1.8C.2 -.6 -1 -.7 -2 -1.2Z"/><rect class="wn-stand-pflaster" x="-4.6" y="-2.3" width="9.2" height="4.6" rx="2.3" transform="translate(15 9.6) rotate(-24)"/></svg><span class="wn-stand-wort">läuft wieder</span></span>
+        <span class="wn-stand wn-stand-hinkt"><svg class="wn-stand-bild" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M5 2C5.8 8 4.4 13 5 17.5M8 2C9.5 7 14.5 8 12.5 13M21.5 8L21.8 22M19 8L23.6 7.4"/><path class="wn-stand-schuh" transform="translate(5 18)" d="M-2 -1.2C-3.4 0 -3.4 3.5 -1.6 3.5L4 3.5C6.6 3.5 6.6 .5 4.2 0C3 -.3 2 -.8 1.2 -1.8C.2 -.6 -1 -.7 -2 -1.2Z"/><path class="wn-stand-schuh" transform="translate(12.5 14) rotate(22)" d="M-2 -1.2C-3.4 0 -3.4 3.5 -1.6 3.5L4 3.5C6.6 3.5 6.6 .5 4.2 0C3 -.3 2 -.8 1.2 -1.8C.2 -.6 -1 -.7 -2 -1.2Z"/></svg><span class="wn-stand-wort">hinkt</span></span>
+        <span class="wn-stand wn-stand-sitzt"><svg class="wn-stand-bild" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M5 3C6 8 4.5 12 5.5 16.5C9 18.5 13 16.5 17.5 17.5M2 22L6 22M10 22L21 22"/><path class="wn-stand-schuh" transform="translate(18.5 16.5) rotate(-76)" d="M-2 -1.2C-3.4 0 -3.4 3.5 -1.6 3.5L4 3.5C6.6 3.5 6.6 .5 4.2 0C3 -.3 2 -.8 1.2 -1.8C.2 -.6 -1 -.7 -2 -1.2Z"/></svg><span class="wn-stand-wort">sitzt</span></span>
+        <span class="wn-stand wn-stand-liegt"><svg class="wn-stand-bild" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M2 21L12 21M8.5 20C8.5 15 5.5 12 5.8 8M11.5 20C13.5 16 14 13 19 11"/><path class="wn-stand-schuh" transform="translate(6 6) rotate(168)" d="M-2 -1.2C-3.4 0 -3.4 3.5 -1.6 3.5L4 3.5C6.6 3.5 6.6 .5 4.2 0C3 -.3 2 -.8 1.2 -1.8C.2 -.6 -1 -.7 -2 -1.2Z"/><path class="wn-stand-schuh" transform="translate(17 18) rotate(8)" d="M-2 -1.2C-3.4 0 -3.4 3.5 -1.6 3.5L4 3.5C6.6 3.5 6.6 .5 4.2 0C3 -.3 2 -.8 1.2 -1.8C.2 -.6 -1 -.7 -2 -1.2Z"/></svg><span class="wn-stand-wort">liegt</span></span>
+        <span class="wn-stand"><span class="wn-stand-wort">unbekannt</span></span>
+      </div>
+      <p class="wn-card-text" style="margin-top: calc(var(--spacing) * 4);">Der Drucker <span class="wn-kringel">liegt</span></p>
+
+      <div class="wn-section-header"><h2 class="wn-section-title">Schriften</h2></div>
+      <h3 class="wn-card-title">Young Serif für Überschriften: 1.184 Dokumente</h3>
+      <p>Alegreya Sans für Text und Bedienung, <strong>auch fett</strong>. Äpfel, Öl, Übermut, Straße.</p>
+      <p class="ref-hand">Reenie Beanie nur für Randnotizen</p>
+      <p><span class="wn-mono">Courier Prime nur für Code</span></p>
 
       <div class="wn-section-header"><h2 class="wn-section-title">Farben</h2></div>
       <div class="wn-swatches">
@@ -198,6 +224,37 @@ Zweite Zeile.</pre>
     </div>
   </main>
 
+  <aside class="wn-sidebar sidebar">
+    <div class="wn-sidebar-header">
+      <div class="wn-brand">
+        <svg class="ref-mark" viewBox="0 0 450 136" width="180" height="54" role="img" aria-label="Läuft bei mir">
+          <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(16 0) skewX(-7)">
+            <path d="M42 36C44 24 34 20 30 30C24 46 30 72 24 90C20 102 8 104 8 97C9 89 24 92 33 98C41 103 50 100 54 91"/>
+            <path d="M84 69C79 60 61 62 57 80C53 98 70 108 82 86M86 63C84 76 78 99 88 100C93 100 97 96 99 91"/>
+            <path d="M108 64C106 76 100 100 111 101C121 101 127 86 130 64C128 78 122 100 133 100C138 100 141 95 143 91"/>
+            <path d="M180 30C177 18 162 19 161 40C160 62 158 84 156 103"/>
+            <path d="M195 36C194 56 189 78 188 89C187 100 197 103 205 93"/>
+            <path d="M145 65C164 62 188 66 209 61"/>
+            <path d="M246 25C243 48 237 78 235 99M237 82C244 62 265 60 265 77C265 94 249 106 236 97"/>
+            <path d="M277 82C290 83 302 75 297 67C290 59 275 68 275 83C275 101 293 106 305 90"/>
+            <path d="M320 65C318 78 311 100 320 101C325 101 328 97 330 93"/>
+            <path d="M356 66C354 78 352 90 350 100M353 80C358 66 373 59 373 72C373 82 370 92 369 100M372 80C377 66 392 59 392 73C392 84 387 101 396 100"/>
+            <path d="M409 65C407 78 401 100 409 101"/>
+            <path d="M427 65C426 78 424 90 423 100M425 81C429 68 440 62 449 68"/>
+          </g>
+          <g fill="currentColor"><circle cx="64" cy="45" r="4.6"/><circle cx="80" cy="43" r="4.6"/><circle cx="317" cy="49" r="4.6"/><circle cx="406" cy="49" r="4.6"/></g>
+        </svg>
+      </div>
+      <button type="button" class="wn-icon-btn wn-close" onclick="toggleSidebar()" aria-label="Schließen"><i data-lucide="x" class="wn-icon-sm"></i></button>
+    </div>
+    <nav class="wn-nav" aria-label="Abschnitte">
+      <a class="wn-nav-item is-active" href="#" onclick="closeSidebar()" aria-current="page"><i data-lucide="layout-dashboard" class="wn-icon-sm"></i><span>Übersicht</span></a>
+      <a class="wn-nav-item" href="#staende" onclick="closeSidebar()"><i data-lucide="activity" class="wn-icon-sm"></i><span>Stände</span></a>
+      <a class="wn-nav-item" href="#alerts" onclick="closeSidebar()"><i data-lucide="info" class="wn-icon-sm"></i><span>Hinweise</span></a>
+    </nav>
+    <div class="wn-sidebar-footer">Theme v1</div>
+  </aside>
+
   <dialog class="wn-dialog" id="demo-dialog">
     <h3 class="wn-card-title">Bestätigen</h3>
     <p class="wn-card-text">Dialog-Beispiel (natives &lt;dialog&gt;).</p>
@@ -208,6 +265,14 @@ Zweite Zeile.</pre>
   </dialog>
 
   <script>
+    function toggleSidebar() {
+      document.querySelector('.sidebar').classList.toggle('open');
+      document.querySelector('.sidebar-overlay').classList.toggle('open');
+    }
+    function closeSidebar() {
+      document.querySelector('.sidebar').classList.remove('open');
+      document.querySelector('.sidebar-overlay').classList.remove('open');
+    }
     document.getElementById('demo-spin').addEventListener('click', e => e.currentTarget.querySelector('.wn-btn-spinner').classList.toggle('wn-hidden'));
     document.getElementById('open-dialog').addEventListener('click', () => document.getElementById('demo-dialog').showModal());
     if (window.lucide) lucide.createIcons();
