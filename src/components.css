@@ -673,6 +673,11 @@ main input[type="password"] {
 .wn-alert-warning > .wn-icon-sm, .wn-alert-warning .wn-alert-title { color: var(--color-warning-text); }
 .wn-alert-error { background: color-mix(in srgb, var(--color-error-dot) 10%, var(--color-surface)); border-color: color-mix(in srgb, var(--color-error-dot) 35%, var(--color-border)); border-left-color: var(--color-error-dot); }
 .wn-alert-error > .wn-icon-sm, .wn-alert-error .wn-alert-title { color: var(--color-error-text); }
+/* Orange Schrift auf den getönten Flächen liegt unter 4,5:1, darum hier Richtung Schriftfarbe
+   gemischt. Über die Variable, damit es auch Tailwind-Klassen wie text-orange trifft, die in
+   einer späteren Layer liegen. Die Zwischenvariable vermeidet einen Selbstbezug. */
+:root { --wn-orange-on-tint: color-mix(in srgb, var(--color-orange) 80%, var(--color-text)); }
+.wn-alert { --color-orange: var(--wn-orange-on-tint); }
 
 /* ---------- Spinner (CSS-only, Farbe = currentColor) ---------- */
 
