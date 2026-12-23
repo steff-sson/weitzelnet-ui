@@ -882,4 +882,53 @@ main input[type="password"] {
   main summary { padding-block: 0.75rem; }
 }
 
+/* ---------- Ruhige Variante (Opt-in: <html data-style="calm">) ----------
+   Für Arbeitswerkzeuge: gerade, dünne Ränder, keine Neigung, keine Wellenlinie,
+   kleinerer Schriftzug. Farben und Schriften bleiben. Ohne das Attribut ändert sich nichts. */
+
+:root[data-style="calm"] {
+  --wn-radius-hand: var(--radius-md);
+  --wn-radius-field: var(--radius-md);
+  /* Rand von Bedienelementen: leise, aber mindestens 3:1 zum Grund */
+  --wn-line: color-mix(in srgb, var(--color-text-muted) 70%, var(--color-background));
+}
+:root[data-style="calm"] .wn-page-title { font-size: 1.75rem; }
+:root[data-style="calm"] .wn-section-title { font-size: 1.25rem; }
+
+:root[data-style="calm"] .wn-btn { border-width: 1px; font-weight: 500; transition: filter 0.15s, background-color 0.15s; }
+:root[data-style="calm"] .wn-btn:hover:not(:disabled):not(:active),
+:root[data-style="calm"] .wn-btn:active:not(:disabled) { transform: none; box-shadow: none; }
+:root[data-style="calm"] .wn-btn:not(.wn-btn-secondary):hover:not(:disabled) { filter: brightness(0.92); }
+:root[data-style="calm"] .wn-btn-secondary { border-color: var(--wn-line); }
+
+:root[data-style="calm"] .wn-input,
+:root[data-style="calm"] main input[type="text"],
+:root[data-style="calm"] main input[type="password"],
+:root[data-style="calm"] .wn-select { border: 1px solid var(--wn-line); }
+
+:root[data-style="calm"] .wn-nav-item,
+:root[data-style="calm"] a.nav-item { border-width: 1px; }
+:root[data-style="calm"] .wn-nav-item.is-active,
+:root[data-style="calm"] .wn-nav-item[aria-current="page"],
+:root[data-style="calm"] a.nav-item.is-active { border-color: var(--wn-line); background: var(--color-surface-light); }
+
+:root[data-style="calm"] .wn-menu-btn { border: 1px solid var(--wn-line); font-weight: 500; }
+:root[data-style="calm"] .wn-mobile-header { border-bottom: 1px solid var(--color-border); }
+:root[data-style="calm"] .wn-table th { border-bottom: 1px solid var(--wn-line); }
+:root[data-style="calm"] .wn-dialog { border: 1px solid var(--wn-line); }
+:root[data-style="calm"] .wn-toast { border-width: 1px 1px 1px 4px; }
+
+:root[data-style="calm"] .wn-wordmark svg { width: 132px; height: 40px; }
+:root[data-style="calm"] .wn-mobile-header .wn-wordmark svg { width: 119px; height: 36px; }
+
+/* Status ohne Zierde; Fehler und Warnung unterscheiden sich auch in der Form des Punkts */
+:root[data-style="calm"] .wn-badge-warning { text-decoration: none; }
+:root[data-style="calm"] .wn-badge-error::before { border-radius: 0; }
+:root[data-style="calm"] .wn-badge-warning::before {
+  width: 0.625rem;
+  height: 0.5625rem;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
 } /* @layer wn */

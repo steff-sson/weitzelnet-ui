@@ -232,6 +232,20 @@ und Layout-Maße stehen ebenfalls in `tokens.css`.
 
 Eigene App-Farben (z. B. `bg-gray-100`) drehen nicht mit. Dafür Tokens verwenden.
 
+### Ruhige Variante (Opt-in)
+
+Für Arbeitswerkzeuge wie das Dashboard. `base.html` hat dafür den leeren Block `html_attrs`:
+
+```jinja2
+{% block html_attrs %} data-style="calm"{% endblock %}
+```
+
+Mit `<html data-style="calm">`: gerade, dünne Ränder an Knöpfen, Feldern und Navigation,
+keine Neigung beim Überfahren, keine Wellenlinie bei Warnungen, kleinerer Schriftzug und
+kleinere Überschriften. Fehler (Quadrat) und Warnung (Dreieck) unterscheiden sich auch in der
+Form des Punkts; das Wort daneben bleibt Pflicht. Farben und Schriften sind gleich.
+Ohne das Attribut ändert sich nichts.
+
 ### Schriften
 
 Selbst gehostet unter `v1/fonts/` (latin, SIL Open Font License, Texte liegen daneben),
