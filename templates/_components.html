@@ -1,6 +1,6 @@
 {#
   weitzelnet-ui — _components.html (Struktur-Vertrag v1)
-  Usage: {% from "_components.html" import nav_item, status_badge, section_header, metric_card, gradient_card, stat_card, card, input, btn, select, alert, stand %}
+  Usage: {% from "_components.html" import nav_item, status_badge, section_header, metric_card, gradient_card, stat_card, card, input, btn, select, alert, stand, wordmark %}
   Signaturen sind v1-stabil. Klassen: wn-* (siehe components.css).
 #}
 
@@ -194,6 +194,33 @@
     {% if caller is defined %}{{ caller() }}{% else %}<p class="wn-alert-text">{{ message }}</p>{% endif %}
   </div>
 </div>
+{%- endmacro %}
+
+{#
+  wordmark: Schriftzug „Läuft bei mir“ (Inline-SVG, folgt der Textfarbe).
+  Gedacht für die Blöcke sidebar_header und mobile_header; dort blendet das CSS
+  das Lucide-Icon davor aus. Mit href wird er ein Link.
+#}
+{%- macro wordmark(href=None, class="") %}
+<{{ 'a' if href else 'span' }} class="wn-wordmark{% if class %} {{ class }}{% endif %}"{% if href %} href="{{ href }}"{% endif %}>
+<svg viewBox="0 0 450 136" width="180" height="54" role="img" aria-label="Läuft bei mir" focusable="false">
+<g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(16 0) skewX(-7)">
+<path d="M42 36C44 24 34 20 30 30C24 46 30 72 24 90C20 102 8 104 8 97C9 89 24 92 33 98C41 103 50 100 54 91"/>
+<path d="M84 69C79 60 61 62 57 80C53 98 70 108 82 86M86 63C84 76 78 99 88 100C93 100 97 96 99 91"/>
+<path d="M108 64C106 76 100 100 111 101C121 101 127 86 130 64C128 78 122 100 133 100C138 100 141 95 143 91"/>
+<path d="M180 30C177 18 162 19 161 40C160 62 158 84 156 103"/>
+<path d="M195 36C194 56 189 78 188 89C187 100 197 103 205 93"/>
+<path d="M145 65C164 62 188 66 209 61"/>
+<path d="M246 25C243 48 237 78 235 99M237 82C244 62 265 60 265 77C265 94 249 106 236 97"/>
+<path d="M277 82C290 83 302 75 297 67C290 59 275 68 275 83C275 101 293 106 305 90"/>
+<path d="M320 65C318 78 311 100 320 101C325 101 328 97 330 93"/>
+<path d="M356 66C354 78 352 90 350 100M353 80C358 66 373 59 373 72C373 82 370 92 369 100M372 80C377 66 392 59 392 73C392 84 387 101 396 100"/>
+<path d="M409 65C407 78 401 100 409 101"/>
+<path d="M427 65C426 78 424 90 423 100M425 81C429 68 440 62 449 68"/>
+</g>
+<g fill="currentColor"><circle cx="64" cy="45" r="4.6"/><circle cx="80" cy="43" r="4.6"/><circle cx="317" cy="49" r="4.6"/><circle cx="406" cy="49" r="4.6"/></g>
+</svg>
+</{{ 'a' if href else 'span' }}>
 {%- endmacro %}
 
 {#

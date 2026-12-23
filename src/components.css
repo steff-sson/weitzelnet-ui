@@ -122,6 +122,18 @@ aside.sidebar {
   line-height: 1.2;
 }
 
+/* Schriftzug „Läuft bei mir“ (Macro wordmark()), ersetzt Icon und Text in .wn-brand */
+.wn-wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--wn-touch-min);
+  color: var(--color-text);
+  line-height: 0;
+}
+.wn-wordmark svg { width: 172px; height: 52px; }
+.wn-brand:has(.wn-wordmark) > .wn-icon { display: none; }
+.wn-mobile-header .wn-wordmark svg { width: 146px; height: 44px; }
+
 .wn-nav {
   display: flex;
   flex-direction: column;

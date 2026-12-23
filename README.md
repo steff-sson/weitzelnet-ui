@@ -134,6 +134,7 @@ Jinja-Suchpfad um `theme/` ergänzen, dann:
 | `btn(label, type, variant, class, href, id, attrs, icon, icon_only, spinner, label_id)` | Button. `primary` (Standard), `secondary`, `danger`, `success`. Mit `href` entsteht ein `<a class="wn-btn …">`, ohne `href` unverändert ein `<button>` |
 | `select(label, name, options, value, required, class, id, attrs)` | Auswahlfeld (`wn-select`). `options`: Liste (Wert = Anzeige), Liste von `(Wert, Anzeige)`-Paaren oder dict `{Wert: Anzeige}`. `value` = vorgewählter Wert. `id` optional, verknüpft Label und Feld |
 | `stand(status, label, class, id, attrs)` | Zustand als Zeichnung mit Wort (`wn-stand`), siehe „Stände“ |
+| `wordmark(href, class)` | Schriftzug „Läuft bei mir“ (`wn-wordmark`) für `sidebar_header` / `mobile_header`; das Icon davor wird ausgeblendet. Erst verwenden, wenn die App die neuen Templates geholt hat |
 | `alert(message, variant, title, icon, class)` | Hinweis im Seitenfluss. `variant`: `info` (Standard), `success`, `warning`, `error`. Text per `message` oder als `{% call alert(variant="error") %}…{% endcall %}`. `icon` optional (Lucide-Name) |
 
 Die Macros erzeugen nur `wn-`-Klassen. Eigene Klassen können über den Parameter `class` ergänzt werden.
