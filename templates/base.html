@@ -29,7 +29,7 @@
       <i data-lucide="{% block mobile_icon %}zap{% endblock %}" class="wn-icon wn-icon-accent"></i>
       <span>{% block mobile_header %}Läuft bei mir{% endblock %}</span>
     </div>
-    <button type="button" class="wn-icon-btn wn-menu-btn" onclick="toggleSidebar()">Menü</button>
+    <button type="button" class="wn-icon-btn wn-menu-btn" aria-expanded="false" onclick="toggleSidebar()">Menü</button>
   </div>
 
   <!-- Mobile Overlay -->
@@ -62,15 +62,20 @@
   </aside>
 
   <script>
-    function toggleSidebar() {
-      document.querySelector('.sidebar').classList.toggle('open');
-      document.querySelector('.sidebar-overlay').classList.toggle('open');
+    // Menü am Handy: Fokus geht hinein und zurück, Esc schließt
+    function setSidebar(open) {
+      const sidebar = document.querySelector('.sidebar');
+      const menu = document.querySelector('.wn-menu-btn');
+      if (sidebar.classList.contains('open') === open) return;
+      sidebar.classList.toggle('open', open);
+      document.querySelector('.sidebar-overlay').classList.toggle('open', open);
+      if (menu) menu.setAttribute('aria-expanded', open);
+      const target = open ? sidebar.querySelector('.wn-close') : menu;
+      if (target) target.focus();
     }
-
-    function closeSidebar() {
-      document.querySelector('.sidebar').classList.remove('open');
-      document.querySelector('.sidebar-overlay').classList.remove('open');
-    }
+    function toggleSidebar() { setSidebar(!document.querySelector('.sidebar').classList.contains('open')); }
+    function closeSidebar() { setSidebar(false); }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSidebar(); });
 
     if (window.lucide) lucide.createIcons();
   </script>
