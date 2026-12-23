@@ -1,6 +1,6 @@
 {#
   weitzelnet-ui — _components.html (Struktur-Vertrag v1)
-  Usage: {% from "_components.html" import nav_item, status_badge, section_header, metric_card, gradient_card, stat_card, card, input, btn, select, alert %}
+  Usage: {% from "_components.html" import nav_item, status_badge, section_header, metric_card, gradient_card, stat_card, card, input, btn, select, alert, stand %}
   Signaturen sind v1-stabil. Klassen: wn-* (siehe components.css).
 #}
 
@@ -194,4 +194,41 @@
     {% if caller is defined %}{{ caller() }}{% else %}<p class="wn-alert-text">{{ message }}</p>{% endif %}
   </div>
 </div>
+{%- endmacro %}
+
+{#
+  stand: Zustand als kleine Zeichnung mit Wort.
+  status: laeuft, laeuft-wieder, hinkt, sitzt, liegt (auch "läuft", "läuft wieder").
+  label ersetzt das Wort, ein Wort steht immer da. Unbekannter Stand: nur das Wort.
+  id und attrs wie bei btn().
+#}
+{%- macro stand(status, label=None, class="", id=None, attrs=None) %}
+{%- set key = status|string|lower|replace('ä', 'ae')|replace(' ', '-') %}
+{%- set words = {'laeuft': 'läuft', 'laeuft-wieder': 'läuft wieder', 'hinkt': 'hinkt', 'sitzt': 'sitzt', 'liegt': 'liegt'} %}
+{%- set schuh = 'M-2 -1.2C-3.4 0 -3.4 3.5 -1.6 3.5L4 3.5C6.6 3.5 6.6 .5 4.2 0C3 -.3 2 -.8 1.2 -1.8C.2 -.6 -1 -.7 -2 -1.2Z' %}
+<span class="wn-stand{% if key in words %} wn-stand-{{ key }}{% endif %}{% if class %} {{ class }}{% endif %}"{% if id %} id="{{ id|e }}"{% endif %}{{ _attrs(attrs) }}>
+{%- if key in words -%}
+<svg class="wn-stand-bild" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+{%- if key in ['laeuft', 'laeuft-wieder'] -%}
+<path d="M11 2C10.5 8 7.5 12 6 17.5M13 2C14 9 16 12 17 17.5"/>
+<path class="wn-stand-schuh" transform="translate(6 18) rotate(12)" d="{{ schuh }}"/>
+<path class="wn-stand-schuh" transform="translate(17 18)" d="{{ schuh }}"/>
+{%- if key == 'laeuft-wieder' -%}
+<rect class="wn-stand-pflaster" x="-4.6" y="-2.3" width="9.2" height="4.6" rx="2.3" transform="translate(15 9.6) rotate(-24)"/>
+{%- endif -%}
+{%- elif key == 'hinkt' -%}
+<path d="M5 2C5.8 8 4.4 13 5 17.5M8 2C9.5 7 14.5 8 12.5 13M21.5 8L21.8 22M19 8L23.6 7.4"/>
+<path class="wn-stand-schuh" transform="translate(5 18)" d="{{ schuh }}"/>
+<path class="wn-stand-schuh" transform="translate(12.5 14) rotate(22)" d="{{ schuh }}"/>
+{%- elif key == 'sitzt' -%}
+<path d="M5 3C6 8 4.5 12 5.5 16.5C9 18.5 13 16.5 17.5 17.5M2 22L6 22M10 22L21 22"/>
+<path class="wn-stand-schuh" transform="translate(18.5 16.5) rotate(-76)" d="{{ schuh }}"/>
+{%- else -%}
+<path d="M2 21L12 21M8.5 20C8.5 15 5.5 12 5.8 8M11.5 20C13.5 16 14 13 19 11"/>
+<path class="wn-stand-schuh" transform="translate(6 6) rotate(168)" d="{{ schuh }}"/>
+<path class="wn-stand-schuh" transform="translate(17 18) rotate(8)" d="{{ schuh }}"/>
+{%- endif -%}
+</svg>
+{%- endif -%}
+<span class="wn-stand-wort">{{ label or words.get(key, status) }}</span></span>
 {%- endmacro %}
