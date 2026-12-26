@@ -1,0 +1,225 @@
+/*
+ * weitzelnet-ui — Design-Tokens (v1), Auftritt „Läuft bei mir“
+ *
+ * Namen folgen Tailwind v4 (--color-*, --font-*, --radius-*, --spacing).
+ * Dadurch überschreiben die Werte hier die Theme-Variablen der Apps,
+ * deren Tailwind-Utilities (bg-surface, text-text-muted, ...) sie
+ * über var(--color-*) lesen.
+ *
+ * Grundregel: Schwarz zeichnet, Rot ist der Hausschuh.
+ * Fehler sind beerenfarben, damit sie nie wie ein Hauptknopf aussehen.
+ * Änderung von Werten = Look-Änderung, Umbenennung/Entfernung = Strukturbruch (v2).
+ *
+ * Dunkel nur auf Wunsch: <html data-theme="auto"> (folgt dem System) oder
+ * data-theme="dark". Ohne Attribut bleibt die Seite hell.
+ */
+
+/* Schriften, selbst gehostet (SIL Open Font License 1.1, Texte in fonts/). */
+@font-face {
+  font-family: "Young Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/young-serif-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/alegreya-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/alegreya-sans-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/alegreya-sans-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Reenie Beanie";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/reenie-beanie-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Courier Prime";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/courier-prime-latin-400-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+
+  /* Basisfarben (Palette) */
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-light: #f5f4f4;
+  --color-border: #dedbdb;
+  --color-text: #171415;
+  --color-text-muted: #5e585a;
+  --color-accent: #d2300f;
+  --color-orange: #d2300f;
+  --color-success: #2f2b2c;
+  --color-error: #8a0f5c;
+  --color-warning: #d99000;
+
+  /* Schrift auf gefüllten Flächen (Knöpfe, Auswahl) */
+  --color-on-accent: #ffffff;
+  --color-on-error: #ffffff;
+  --color-on-success: #ffffff;
+
+  /* Status-Töne für Badges/Trends (Text in dunkel, Punkt in kräftig) */
+  --color-success-text: #171415;
+  --color-success-dot: #171415;
+  --color-error-text: #7d0a52;
+  --color-error-dot: #8a0f5c;
+  --color-warning-text: #7a4e00;
+  --color-warning-dot: #d99000;
+  --color-info-text: #1d4a9c;
+  --color-info-dot: #3b6fd0;
+  --color-neutral-dot: #9a9495;
+
+  /* Schweregrad-Skala (Sicherheit/Priorität): Rot → Orange → Gelb → Blau → Grau.
+     -text auf -bg erreicht mindestens 6,5:1 (WCAG AA ≥ 4,5:1). Ohne Suffix = kräftiger Punkt/Rahmen. */
+  --color-sev-critical: #dc2626;
+  --color-sev-critical-text: #7f1d1d;
+  --color-sev-critical-bg: #fecaca;
+  --color-sev-high: #ea580c;
+  --color-sev-high-text: #7c2d12;
+  --color-sev-high-bg: #fed7aa;
+  --color-sev-medium: #ca8a04;
+  --color-sev-medium-text: #713f12;
+  --color-sev-medium-bg: #fde68a;
+  --color-sev-low: #2563eb;
+  --color-sev-low-text: #1e3a8a;
+  --color-sev-low-bg: #bfdbfe;
+  --color-sev-info: #6b7280;
+  --color-sev-info-text: #1f2937;
+  --color-sev-info-bg: #d1d5db;
+  --color-sev-unknown: #9ca3af;
+  --color-sev-unknown-text: #4b5563;
+  --color-sev-unknown-bg: #eceef1;
+
+  /* Overlay (mobile Seitenleiste) */
+  --color-overlay: rgb(23 20 21 / 0.35);
+
+  /* Schrift. Young Serif gibt es nur in 400, Reenie Beanie nie unter 1.6rem
+     und nie für Bedienung, Courier Prime nur für Code. */
+  --font-sans: "Alegreya Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-display: "Young Serif", "Iowan Old Style", Georgia, serif;
+  --font-hand: "Reenie Beanie", "Bradley Hand", cursive;
+  --font-mono: "Courier Prime", ui-monospace, "Liberation Mono", monospace;
+
+  /* Radius (Tailwind-v4-Skala) */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Abstand (Tailwind v4: Basis, p-4 = 4 × --spacing) */
+  --spacing: 0.25rem;
+
+  /* Schatten: keine weichen Karten, höchstens ein versetzter Strich */
+  --shadow-card: 3px 4px 0 0 rgb(23 20 21 / 0.12);
+
+  /* Layout */
+  --wn-sidebar-width: 224px;
+  --wn-sidebar-width-mobile: 75vw;
+  --wn-header-height: 56px;
+  --wn-content-max: 56rem;
+  --wn-breakpoint-mobile: 767px;   /* Mobile-Layout: max-width 767px; ab 768px Desktop */
+  --wn-touch-min: 44px;            /* Mindest-Touch-Ziel */
+  --wn-code-max-height: 24rem;     /* wn-code-block: darüber scrollt der Block vertikal */
+}
+
+/* Dunkel: beide Blöcke müssen dieselben Werte tragen. */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    color-scheme: dark;
+    --color-background: #161314;
+    --color-surface: #1d191a;
+    --color-surface-light: #272223;
+    --color-border: #413a3b;
+    --color-text: #f6f3f1;
+    --color-text-muted: #bab2b4;
+    --color-accent: #cf3715;
+    --color-orange: #ff7e5e;
+    --color-success: #4a4446;
+    --color-error: #a81d72;
+    --color-warning: #f0a92e;
+    --color-success-text: #f6f3f1;
+    --color-success-dot: #f6f3f1;
+    --color-error-text: #ff9ed2;
+    --color-error-dot: #ff6db8;
+    --color-warning-text: #f5be55;
+    --color-warning-dot: #f0a92e;
+    --color-info-text: #a3c0f7;
+    --color-info-dot: #6c9bf0;
+    --color-neutral-dot: #857e80;
+    --color-sev-critical-text: #fecaca;
+    --color-sev-critical-bg: #5c1616;
+    --color-sev-high-text: #fed7aa;
+    --color-sev-high-bg: #5a2410;
+    --color-sev-medium-text: #fde68a;
+    --color-sev-medium-bg: #4d3309;
+    --color-sev-low-text: #bfdbfe;
+    --color-sev-low-bg: #172f66;
+    --color-sev-info-text: #e5e7eb;
+    --color-sev-info-bg: #374151;
+    --color-sev-unknown-text: #c3c7cf;
+    --color-sev-unknown-bg: #2b2f36;
+    --color-overlay: rgb(0 0 0 / 0.6);
+    --shadow-card: 3px 4px 0 0 rgb(0 0 0 / 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #161314;
+  --color-surface: #1d191a;
+  --color-surface-light: #272223;
+  --color-border: #413a3b;
+  --color-text: #f6f3f1;
+  --color-text-muted: #bab2b4;
+  --color-accent: #cf3715;
+  --color-orange: #ff7e5e;
+  --color-success: #4a4446;
+  --color-error: #a81d72;
+  --color-warning: #f0a92e;
+  --color-success-text: #f6f3f1;
+  --color-success-dot: #f6f3f1;
+  --color-error-text: #ff9ed2;
+  --color-error-dot: #ff6db8;
+  --color-warning-text: #f5be55;
+  --color-warning-dot: #f0a92e;
+  --color-info-text: #a3c0f7;
+  --color-info-dot: #6c9bf0;
+  --color-neutral-dot: #857e80;
+  --color-sev-critical-text: #fecaca;
+  --color-sev-critical-bg: #5c1616;
+  --color-sev-high-text: #fed7aa;
+  --color-sev-high-bg: #5a2410;
+  --color-sev-medium-text: #fde68a;
+  --color-sev-medium-bg: #4d3309;
+  --color-sev-low-text: #bfdbfe;
+  --color-sev-low-bg: #172f66;
+  --color-sev-info-text: #e5e7eb;
+  --color-sev-info-bg: #374151;
+  --color-sev-unknown-text: #c3c7cf;
+  --color-sev-unknown-bg: #2b2f36;
+  --color-overlay: rgb(0 0 0 / 0.6);
+  --shadow-card: 3px 4px 0 0 rgb(0 0 0 / 0.5);
+}
