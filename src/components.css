@@ -911,6 +911,9 @@ main input[type="password"] {
 :root[data-style="calm"] .wn-page-title { font-size: 1.75rem; }
 :root[data-style="calm"] :is(.wn-section-title, .wn-card-title) { font-size: 1.125rem; }
 
+/* Code ohne eigene Klasse sonst in der Schreibmaschinenschrift des Browsers */
+:root[data-style="calm"] :is(code, kbd, pre, samp) { font-family: var(--font-mono); }
+
 /* App-Name als normaler Text, ohne Icon davor */
 :root[data-style="calm"] .wn-brand { font-weight: 700; font-size: 1.25rem; }
 :root[data-style="calm"] .wn-brand > .wn-icon { display: none; }
