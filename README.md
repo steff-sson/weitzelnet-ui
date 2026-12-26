@@ -230,6 +230,12 @@ und Layout-Maße stehen ebenfalls in `tokens.css`.
 | `data-theme="dark"` | immer dunkel |
 | `data-theme="light"` | immer hell |
 
+Fest hell je App über den Block `color_theme` (Ergänzung, v1-kompatibel):
+
+```jinja2
+{% block color_theme %}light{% endblock %}
+```
+
 Eigene App-Farben (z. B. `bg-gray-100`) drehen nicht mit. Dafür Tokens verwenden.
 
 ### Ruhige Variante (Opt-in)

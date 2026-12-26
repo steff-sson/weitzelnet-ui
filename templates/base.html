@@ -7,10 +7,11 @@
   mobile_header, sidebar_icon, sidebar_header, nav_items, sidebar_footer, content, scripts.
   Ergänzt (optional überschreibbar): favicon (Default: {{ wn_base }}/favicon.svg).
   data-theme="auto": Dunkelmodus folgt dem System. Ohne Attribut bliebe die Seite hell.
+  Ergänzt: color_theme (Default: auto). Fest hell: {% block color_theme %}light{% endblock %}
   Ergänzt: html_attrs (leer). Ruhige Variante: {% block html_attrs %} data-style="calm"{% endblock %}
 #}
 <!DOCTYPE html>
-<html lang="de" data-theme="auto"{% block html_attrs %}{% endblock %}>
+<html lang="de" data-theme="{% block color_theme %}auto{% endblock %}"{% block html_attrs %}{% endblock %}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
