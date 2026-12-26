@@ -249,7 +249,15 @@ Für Arbeitswerkzeuge wie das Dashboard. `base.html` hat dafür den leeren Block
 Mit `<html data-style="calm">`: gerade, dünne Ränder an Knöpfen, Feldern und Navigation,
 keine Neigung beim Überfahren, keine Wellenlinie bei Warnungen, kleinerer Schriftzug und
 kleinere Überschriften. Fehler (Quadrat) und Warnung (Dreieck) unterscheiden sich auch in der
-Form des Punkts; das Wort daneben bleibt Pflicht. Farben und Schriften sind gleich.
+Form des Punkts; das Wort daneben bleibt Pflicht. Farben sind gleich.
+
+Schrift ohne Serife: `--font-display` ist hier `--font-sans`, Überschriften sind fett (700) mit
+Versalziffern. Seitentitel 1.75rem, Abschnitts- und Kartentitel 1.125rem. `--font-mono` ist die
+Monospace-Schrift des Systems (`ui-monospace`) statt Courier Prime.
+
+Steht der App-Name als Text im Block `sidebar_header` bzw. `mobile_header` (statt `wordmark()`),
+blendet die ruhige Variante das Icon davor aus; ein Link darin ist mindestens 44px hoch.
+
 Ohne das Attribut ändert sich nichts.
 
 ### Schriften

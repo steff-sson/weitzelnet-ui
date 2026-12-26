@@ -893,8 +893,8 @@ main input[type="password"] {
 }
 
 /* ---------- Ruhige Variante (Opt-in: <html data-style="calm">) ----------
-   Für Arbeitswerkzeuge: gerade, dünne Ränder, keine Neigung, keine Wellenlinie,
-   kleinerer Schriftzug. Farben und Schriften bleiben. Ohne das Attribut ändert sich nichts. */
+   Für Arbeitswerkzeuge: gerade, dünne Ränder, keine Neigung, keine Wellenlinie, keine Serife,
+   kleinerer Schriftzug. Farben bleiben. Ohne das Attribut ändert sich nichts. */
 
 :root[data-style="calm"] {
   --wn-radius-hand: var(--radius-md);
@@ -902,8 +902,19 @@ main input[type="password"] {
   /* Rand von Bedienelementen: leise, aber mindestens 3:1 zum Grund */
   --wn-line: color-mix(in srgb, var(--color-text-muted) 70%, var(--color-background));
 }
+/* Überschriften: Textschrift fett, Versalziffern (die Null sah sonst wie ein „o“ aus).
+   Rang: Seitentitel, dann Abschnitts- und Kartentitel gleich groß. */
+:root[data-style="calm"] :is(h1, h2, h3, h4, .wn-page-title, .wn-section-title, .wn-card-title, .wn-stat-value) {
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+}
 :root[data-style="calm"] .wn-page-title { font-size: 1.75rem; }
-:root[data-style="calm"] .wn-section-title { font-size: 1.25rem; }
+:root[data-style="calm"] :is(.wn-section-title, .wn-card-title) { font-size: 1.125rem; }
+
+/* App-Name als normaler Text, ohne Icon davor */
+:root[data-style="calm"] .wn-brand { font-weight: 700; font-size: 1.25rem; }
+:root[data-style="calm"] .wn-brand > .wn-icon { display: none; }
+:root[data-style="calm"] .wn-brand a { display: inline-flex; align-items: center; min-width: var(--wn-touch-min); min-height: var(--wn-touch-min); }
 
 :root[data-style="calm"] .wn-btn { border-width: 1px; font-weight: 500; transition: filter 0.15s, background-color 0.15s; }
 :root[data-style="calm"] .wn-btn:hover:not(:disabled):not(:active),
@@ -942,3 +953,10 @@ main input[type="password"] {
 }
 
 } /* @layer wn */
+
+/* Ruhige Variante: Schriftvariablen. Steht außerhalb der Layer, weil tokens.css
+   ohne Layer ist und sonst gewinnt. */
+:root[data-style="calm"] {
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "Liberation Mono", monospace;
+}
